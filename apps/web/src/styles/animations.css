@@ -1,0 +1,155 @@
+/* Classes that apply the keyframes from keyframes.css. */
+
+.tab-content-enter {
+  animation: tab-enter 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Scroll-driven reveal utilities */
+.reveal-up {
+  animation: slide-up 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 90%;
+}
+
+.reveal-fade {
+  animation: fade-in 1s ease both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 90%;
+}
+
+.reveal-scale {
+  animation: scale-in 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-timeline: view();
+  animation-range: entry 5% entry 85%;
+}
+
+.reveal-right {
+  animation: slide-right 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 85%;
+}
+
+.reveal-left {
+  animation: slide-left 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 85%;
+}
+
+/* Staggered children */
+.stagger > * {
+  animation: slide-up 0.7s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 85%;
+}
+
+.stagger > *:nth-child(1) {
+  animation-delay: 0s;
+}
+.stagger > *:nth-child(2) {
+  animation-delay: 0.1s;
+}
+.stagger > *:nth-child(3) {
+  animation-delay: 0.2s;
+}
+.stagger > *:nth-child(4) {
+  animation-delay: 0.3s;
+}
+.stagger > *:nth-child(5) {
+  animation-delay: 0.4s;
+}
+.stagger > *:nth-child(6) {
+  animation-delay: 0.5s;
+}
+
+/* Float animation for decorative elements */
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float 6s ease-in-out 2s infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* Glass morphism card */
+.glass-card {
+  background: oklch(1 0 0 / 0.04);
+  border: 1px solid oklch(1 0 0 / 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: var(--radius-2xl);
+}
+
+/* ── Page transition ── */
+@utility page-transition {
+  animation: page-enter 0.42s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+/* ── Route loading progress bar ── */
+.route-progress-bar {
+  animation: route-progress 1.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Staggered card entrance */
+@utility card-animate {
+  opacity: 0;
+  animation: card-enter 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+}
+
+/* Initial home logo preloader */
+.mg-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  background: radial-gradient(120% 90% at 50% 0%, #dcecff 0%, #f4f9ff 55%, #fff 100%);
+  transition: opacity 350ms ease;
+}
+
+.mg-loader__logo {
+  width: min(200px, 52vw);
+  height: auto;
+  max-height: 120px;
+  object-fit: contain;
+  animation: mg-loader-pulse 1.6s ease-in-out infinite;
+}
+
+.mg-loader__tag {
+  font: 800 12px / 1 system-ui, sans-serif;
+  letter-spacing: 0.32em;
+  color: #1d4ed8;
+  text-transform: uppercase;
+}
+
+.mg-loader__bar {
+  position: relative;
+  width: min(200px, 52vw);
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(37, 99, 235, 0.14);
+  overflow: hidden;
+}
+
+.mg-loader__bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #60a5fa, #1d4ed8);
+  animation: mg-loader-slide 1.05s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mg-loader__logo,
+  .mg-loader__bar::after {
+    animation: none;
+  }
+}

@@ -1,0 +1,32 @@
+{
+	"extends": "//",
+	"files": {
+		"ignoreUnknown": true,
+		"includes": [
+			"**/*",
+			"!.output",
+			"!.wrangler",
+			"!node_modules",
+			"!dist",
+			"!build",
+			"!coverage",
+			"!playwright-report",
+			"!test-results",
+			"!src/routeTree.gen.ts",
+			"!public/draco",
+			"!**/*.css"
+		]
+	},
+	"overrides": [
+		{
+			"includes": ["src/components/home/testimonials/Carousel.tsx"],
+			"linter": {
+				"rules": {
+					"a11y": {
+						"noNoninteractiveTabindex": "off"
+					}
+				}
+			}
+		}
+	]
+}

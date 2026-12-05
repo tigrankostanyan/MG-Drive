@@ -1,0 +1,15 @@
+/* Global stylesheet entry; keep vendor imports first. */
+@import "@fontsource-variable/manrope";
+@import "@fontsource-variable/noto-sans-armenian";
+@import "@fontsource-variable/jetbrains-mono";
+@import "lenis/dist/lenis.css";
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./styles/theme.css";
+@import "./styles/tokens.css";
+@import "./styles/base.css";
+@import "./styles/utilities.css";
+@import "./styles/keyframes.css";
+@import "./styles/animations.css";
+
+@custom-variant dark (&:is(.dark *));
