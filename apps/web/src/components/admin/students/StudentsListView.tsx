@@ -61,7 +61,6 @@ export function StudentsListView({
 					value={list.search}
 					onChange={list.handleSearchChange}
 					placeholder="Որոնել ըստ անվան, էլ․ փոստի կամ հեռախոսի..."
-					inputClassName="w-full rounded-2xl border border-slate-200 bg-white py-2.5 pl-10 pr-4 text-xs shadow-xs outline-none focus:border-accent dark:border-slate-800 dark:bg-slate-900"
 				/>
 				<div className="flex flex-col items-start sm:items-end gap-1">
 					<span className="text-xs font-bold text-slate-400">

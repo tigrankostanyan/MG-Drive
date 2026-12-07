@@ -105,7 +105,7 @@ export function ChatWidget() {
 	return (
 		<div className="fixed bottom-[100px] right-3.5 min-[576px]:bottom-4 sm:bottom-6 sm:right-6 z-[60] flex flex-col items-end gap-3">
 			{open && (
-				<div className="surface-card flex h-[min(27rem,calc(100dvh-6.5rem))] w-[22rem] max-w-[calc(100vw-1.75rem)] flex-col overflow-hidden rounded-2xl sm:rounded-3xl shadow-2xl border border-slate-200/80 bg-white dark:bg-slate-900 animate-in fade-in slide-in-from-bottom-3 duration-300">
+				<div className="surface-card flex h-[min(27rem,calc(100dvh-11.5rem))] min-[576px]:h-[min(27rem,calc(100dvh-6.5rem))] w-[22rem] max-w-[calc(100vw-1.75rem)] flex-col overflow-hidden rounded-2xl sm:rounded-3xl shadow-2xl border border-slate-200/80 bg-white dark:bg-slate-900 animate-in fade-in slide-in-from-bottom-3 duration-300">
 					<div className="bg-primary flex items-center justify-between px-4 py-3.5 text-white shadow-xs">
 						<div className="flex items-center gap-2">
 							<span className="size-2 rounded-full bg-emerald-400 ring-2 ring-emerald-400/30 animate-pulse" />
@@ -142,12 +142,12 @@ export function ChatWidget() {
 							maxLength={MAX_INPUT_LENGTH}
 							placeholder="Գրեք Ձեր հարցը..."
 							aria-label="Գրեք Ձեր հարցը"
-							className="h-10 flex-1 rounded-xl bg-slate-100/90 px-3.5 text-[13px] border border-slate-200/80 outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/20 transition-all text-slate-900 placeholder:text-slate-400"
+							className="h-10 min-w-0 flex-1 rounded-xl bg-slate-100/90 px-3.5 text-[13px] border border-slate-200/80 outline-none focus:border-primary/50 focus:ring-2 focus:ring-primary/20 transition-all text-slate-900 placeholder:text-slate-400"
 						/>
 						<button
 							type="button"
 							onClick={send}
-							className="grid size-10 place-items-center rounded-xl bg-primary text-white hover:bg-primary/90 transition-all active:scale-95 outline-none shadow-xs cursor-pointer"
+							className="grid size-10 shrink-0 place-items-center rounded-xl bg-primary text-white hover:bg-primary/90 transition-all active:scale-95 outline-none shadow-xs cursor-pointer"
 							aria-label="Ուղարկել"
 						>
 							<Send className="size-4" />

@@ -100,7 +100,7 @@ function ProfilePage() {
 								id={`profile-tabpanel-${activeTab}`}
 								role="tabpanel"
 								aria-labelledby={`profile-tab-${activeTab}`}
-								className="flex-1 p-5 sm:p-8 lg:p-10 bg-white dark:bg-slate-900"
+								className="flex-1 p-3.5 min-[360px]:p-5 sm:p-8 lg:p-10 bg-white dark:bg-slate-900"
 							>
 								<ProfileTabContent
 									activeTab={activeTab}

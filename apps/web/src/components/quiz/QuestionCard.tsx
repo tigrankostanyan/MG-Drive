@@ -25,7 +25,7 @@ export const QuestionCard = memo(function QuestionCard({
 	const isCorrect = isAnswered && selected === question.correct;
 
 	return (
-		<article className="w-full bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-xs sm:shadow-sm p-6 sm:p-7 lg:p-8 transition-shadow hover:shadow-md">
+		<article className="w-full bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-xs sm:shadow-sm p-4 min-[360px]:p-5 sm:p-7 lg:p-8 transition-shadow hover:shadow-md">
 			<div className="w-full flex items-center justify-between gap-3 pb-3 sm:pb-3.5 border-b border-slate-100 dark:border-slate-800">
 				<div className="flex items-center gap-2.5">
 					<span className="flex items-center justify-center size-7 sm:size-8 rounded-full bg-primary/10 font-bold text-xs sm:text-sm text-primary">
@@ -53,7 +53,7 @@ export const QuestionCard = memo(function QuestionCard({
 						</div>
 
 						<div className="lg:col-span-7 w-full flex flex-col space-y-5 sm:space-y-6">
-							<h3 className="w-full text-lg sm:text-xl lg:text-[22px] font-bold text-slate-900 dark:text-slate-100 leading-snug sm:leading-normal lg:leading-relaxed">
+							<h3 className="w-full text-base sm:text-xl lg:text-[22px] font-bold text-slate-900 dark:text-slate-100 leading-snug sm:leading-normal lg:leading-relaxed break-words">
 								{question.text}
 							</h3>
 
@@ -72,7 +72,7 @@ export const QuestionCard = memo(function QuestionCard({
 					</div>
 				) : (
 					<div className="w-full flex flex-col space-y-5 sm:space-y-6">
-						<h3 className="w-full text-lg sm:text-xl lg:text-[22px] font-bold text-slate-900 dark:text-slate-100 leading-snug sm:leading-normal lg:leading-relaxed">
+						<h3 className="w-full text-base sm:text-xl lg:text-[22px] font-bold text-slate-900 dark:text-slate-100 leading-snug sm:leading-normal lg:leading-relaxed break-words">
 							{question.text}
 						</h3>
 

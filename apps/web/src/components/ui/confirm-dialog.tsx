@@ -89,7 +89,7 @@ export function ConfirmDialogProvider({ children }: { children: ReactNode }) {
 							role="dialog"
 							aria-modal="true"
 							aria-label={options.title || "Հաստատեք գործողությունը"}
-							className="relative w-full max-w-sm rounded-xl bg-white p-6 shadow-2xl dark:bg-slate-900 border border-slate-200 dark:border-slate-800"
+							className="relative w-full max-w-sm rounded-xl bg-white p-4 sm:p-6 shadow-2xl dark:bg-slate-900 border border-slate-200 dark:border-slate-800"
 						>
 							<h3 className="text-lg font-bold text-slate-900 dark:text-white">
 								{options.title || "Հաստատեք գործողությունը"}
@@ -99,7 +99,7 @@ export function ConfirmDialogProvider({ children }: { children: ReactNode }) {
 								{options.description || "Համոզվա՞ծ եք, որ ցանկանում եք շարունակել:"}
 							</p>
 
-							<div className="mt-6 flex justify-end gap-3">
+							<div className="mt-6 flex flex-wrap justify-end gap-2 sm:gap-3">
 								<button
 									type="button"
 									ref={cancelRef}

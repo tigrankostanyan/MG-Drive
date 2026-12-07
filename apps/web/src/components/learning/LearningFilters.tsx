@@ -59,7 +59,7 @@ export function LearningFilters({
 				role="tablist"
 				aria-label={tabListLabel}
 				onKeyDown={onKeyDown}
-				className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 scrollbar-none"
+				className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0 no-scrollbar"
 			>
 				{tabs.map((tab) => {
 					const isActive = activeTab === tab.id && !searchQuery;
@@ -88,7 +88,7 @@ export function LearningFilters({
 				})}
 			</div>
 
-			<div className="relative min-w-[200px] sm:w-72">
+			<div className="relative w-full sm:w-72">
 				<Search className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-slate-400" />
 				<input
 					type="text"

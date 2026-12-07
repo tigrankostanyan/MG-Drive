@@ -66,8 +66,8 @@ export function TestResultsSummaryCard({
 				</div>
 			</div>
 
-			<div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6 py-5 sm:py-8 border-b border-slate-100 dark:border-slate-800">
-				<div className="p-4 sm:p-5 rounded-2xl bg-slate-50/70 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
+			<div className="grid grid-cols-1 min-[360px]:grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-6 py-5 sm:py-8 border-b border-slate-100 dark:border-slate-800">
+				<div className="p-3.5 sm:p-5 rounded-2xl bg-slate-50/70 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
 					<span className="text-xs font-semibold text-slate-500 dark:text-slate-400 block mb-1">
 						Հավաքած միավոր
 					</span>
@@ -84,7 +84,7 @@ export function TestResultsSummaryCard({
 					</span>
 				</div>
 
-				<div className="p-4 sm:p-5 rounded-2xl bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-100 dark:border-emerald-900/30">
+				<div className="p-3.5 sm:p-5 rounded-2xl bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-100 dark:border-emerald-900/30">
 					<span className="text-xs font-semibold text-emerald-700 dark:text-emerald-300 block mb-1">
 						Ճիշտ պատասխան
 					</span>
@@ -96,7 +96,7 @@ export function TestResultsSummaryCard({
 					</span>
 				</div>
 
-				<div className="p-4 sm:p-5 rounded-2xl bg-rose-50/50 dark:bg-rose-950/20 border border-rose-100 dark:border-rose-900/30">
+				<div className="p-3.5 sm:p-5 rounded-2xl bg-rose-50/50 dark:bg-rose-950/20 border border-rose-100 dark:border-rose-900/30">
 					<span className="text-xs font-semibold text-rose-700 dark:text-rose-300 block mb-1">
 						Սխալ պատասխան
 					</span>
@@ -106,7 +106,7 @@ export function TestResultsSummaryCard({
 					<span className="text-xs text-rose-600/80 dark:text-rose-400/80 mt-1 block">հարց</span>
 				</div>
 
-				<div className="p-4 sm:p-5 rounded-2xl bg-slate-50/70 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
+				<div className="p-3.5 sm:p-5 rounded-2xl bg-slate-50/70 dark:bg-slate-800/40 border border-slate-100 dark:border-slate-800">
 					<span className="text-xs font-semibold text-slate-500 dark:text-slate-400 flex items-center gap-1 mb-1">
 						<Timer className="size-3.5" />
 						Ծախսված ժամանակ

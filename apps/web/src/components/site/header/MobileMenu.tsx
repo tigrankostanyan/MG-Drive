@@ -156,16 +156,6 @@ export function MobileMenu({
 								Իմ պրոֆիլը
 							</Link>
 						</Button>
-						<Button
-							asChild
-							variant="outline"
-							className="hidden min-[576px]:inline-flex h-11 w-full"
-						>
-							<Link to="/profile" onClick={onClose}>
-								<UserRound className="size-4" />
-								Իմ պրոֆիլը
-							</Link>
-						</Button>
 						{isAdmin && (
 							<Button asChild variant="outline" className="h-11 w-full">
 								<Link to="/admin" onClick={onClose}>

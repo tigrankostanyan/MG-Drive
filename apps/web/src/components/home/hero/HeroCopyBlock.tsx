@@ -24,7 +24,7 @@ export function HeroCopyBlock({ data, copyRef, titleLine1, titleLine2 }: HeroCop
 	return (
 		<div
 			ref={copyRef}
-			className="absolute inset-0 z-20 flex items-start pt-5 sm:pt-8 lg:items-center lg:pt-0"
+			className="absolute inset-0 z-20 flex items-start pt-3.5 sm:pt-8 lg:items-center lg:pt-0"
 			style={{ willChange: "transform, opacity" }}
 		>
 			<div className="container xl:px-20">
@@ -38,7 +38,7 @@ export function HeroCopyBlock({ data, copyRef, titleLine1, titleLine2 }: HeroCop
 
 					<h1
 						style={{ lineHeight: 1.06 }}
-						className="font-display text-[clamp(1.95rem,7.2vw,3rem)] font-black tracking-tight text-[#0a1936] drop-shadow-[0_2px_14px_rgba(255,255,255,0.75)] lg:text-[48px] xl:text-[58px] 2xl:text-[68px]"
+						className="font-display text-[clamp(1.5rem,7.2vw,3rem)] font-black tracking-tight text-[#0a1936] drop-shadow-[0_2px_14px_rgba(255,255,255,0.75)] lg:text-[48px] xl:text-[58px] 2xl:text-[68px]"
 					>
 						<span className="block sm:whitespace-nowrap">{titleLine1}.</span>
 						<span className="mt-1 block text-primary sm:mt-1.5 sm:whitespace-nowrap">

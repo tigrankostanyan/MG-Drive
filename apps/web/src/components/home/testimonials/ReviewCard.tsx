@@ -13,7 +13,7 @@ export function ReviewCard({ item, isFeatured }: { item: ReviewItem; isFeatured:
 
 	return (
 		<article
-			className={`relative shrink-0 w-[310px] sm:w-[370px] lg:w-[calc((100%-3rem)/3)] min-w-[300px] snap-start rounded-3xl p-7 sm:p-8 flex flex-col justify-between transition-[transform,border-color,background-color] duration-300 overflow-hidden group select-none ${
+			className={`relative shrink-0 w-[min(310px,calc(100vw-2rem))] sm:w-[370px] lg:w-[calc((100%-3rem)/3)] min-w-[260px] sm:min-w-[300px] snap-start rounded-3xl p-5 sm:p-8 flex flex-col justify-between transition-[transform,border-color,background-color] duration-300 overflow-hidden group select-none ${
 				isFeatured
 					? "bg-white/[0.07] border border-primary/45 shadow-[0_18px_45px_-20px_rgba(37,99,235,0.35)] hover:-translate-y-1"
 					: "bg-white/[0.04] border border-white/10 shadow-[0_14px_36px_-20px_rgba(0,0,0,0.45)] hover:-translate-y-1 hover:border-primary/40 hover:bg-white/[0.06]"

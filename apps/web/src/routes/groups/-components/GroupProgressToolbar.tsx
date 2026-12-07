@@ -19,7 +19,7 @@ export function GroupProgressToolbar({ runner }: { runner: GroupRunner }) {
 	const progressPercent = toPercent(reviewMode ? totalCorrect : answered, examTotal);
 
 	return (
-		<div className="w-full bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-xs sm:shadow-sm p-5 sm:p-6 lg:px-8 lg:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+		<div className="w-full bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-xs sm:shadow-sm p-4 sm:p-6 lg:px-8 lg:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
 			<div className="flex-1 max-w-md w-full space-y-2">
 				<div className="flex items-center justify-between text-xs font-semibold">
 					<span className="text-slate-500 dark:text-slate-400 uppercase tracking-wider font-bold text-[11px]">
@@ -48,7 +48,7 @@ export function GroupProgressToolbar({ runner }: { runner: GroupRunner }) {
 				)}
 			</div>
 
-			<div className="flex items-center gap-3 shrink-0">
+			<div className="flex flex-wrap items-center gap-2.5 sm:gap-3 shrink-0">
 				{!reviewMode && (
 					<>
 						<Button

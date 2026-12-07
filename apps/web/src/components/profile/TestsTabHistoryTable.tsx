@@ -20,7 +20,7 @@ export function TestsTabHistoryTable({ testResults }: { testResults: ProfileResu
 
 	return (
 		<div>
-			<div className="mb-4 flex items-center justify-between">
+			<div className="mb-4 flex flex-wrap items-center justify-between gap-2">
 				<div>
 					<h3 className="text-lg font-black text-slate-900">Թեստերի պատմություն</h3>
 					<p className="text-xs text-slate-500 font-medium">

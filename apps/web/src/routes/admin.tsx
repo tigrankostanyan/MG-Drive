@@ -157,7 +157,7 @@ function AdminPage() {
 				/>
 				<main
 					id="main-content"
-					className="flex-1 p-4 sm:p-6 md:p-10 overflow-y-auto no-scrollbar overflow-x-hidden space-y-6"
+					className="flex-1 p-3 sm:p-6 md:p-10 overflow-y-auto no-scrollbar overflow-x-hidden space-y-6"
 				>
 					<Suspense fallback={<TabSkeleton tab={activeTab} />}>
 						<div className="tab-content-enter space-y-6">

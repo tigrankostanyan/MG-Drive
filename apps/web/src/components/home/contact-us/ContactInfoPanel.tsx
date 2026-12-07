@@ -46,7 +46,7 @@ export function ContactInfoPanel({ contact }: { contact: ContactItem | null }) {
 
 	return (
 		<div className="lg:col-span-5">
-			<div className="h-full rounded-3xl bg-white border border-slate-200/80 shadow-[0_20px_50px_-24px_rgba(15,23,42,0.12)] p-6 sm:p-8 lg:p-9 flex flex-col justify-between">
+			<div className="h-full rounded-3xl bg-white border border-slate-200/80 shadow-[0_20px_50px_-24px_rgba(15,23,42,0.12)] p-4 min-[360px]:p-6 sm:p-8 lg:p-9 flex flex-col justify-between">
 				<div>
 					<h2 className="font-display text-2xl sm:text-[26px] font-black text-slate-950 tracking-tight mb-3">
 						Կոնտակտային տվյալներ

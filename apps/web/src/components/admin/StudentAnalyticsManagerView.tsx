@@ -53,35 +53,49 @@ export function StudentAnalyticsManagerView({
 
 	return (
 		<div className="space-y-6">
-			<div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-				<div className="flex items-center gap-3">
-					<h2 className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-						Ուսանողների Ցանկ
-					</h2>
-					<span className="grid min-w-[28px] place-items-center rounded-full bg-[#044dda] px-2 py-0.5 text-xs font-black text-white shadow-xs">
-						{students.length}
-					</span>
+			<div className="space-y-4">
+				<div className="flex flex-wrap items-center justify-between gap-3">
+					<div className="flex items-center gap-2.5 min-w-0">
+						<h2 className="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white truncate">
+							Ուսանողների Ցանկ
+						</h2>
+						<span className="grid min-w-[26px] shrink-0 place-items-center rounded-full bg-primary px-2 py-0.5 text-xs font-black text-white shadow-xs">
+							{students.length}
+						</span>
+					</div>
+
+					<div className="flex flex-wrap items-center gap-2">
+						<button
+							type="button"
+							disabled={bulkToggling || students.length === 0}
+							onClick={() => handleBulkToggle(!allActive)}
+							className={`inline-flex h-9 items-center gap-2 rounded-xl border px-3.5 text-xs font-bold transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
+								allActive
+									? "border-rose-200 bg-rose-50 text-rose-600 hover:bg-rose-100 dark:border-rose-900/40 dark:bg-rose-950/40 dark:text-rose-400"
+									: "border-emerald-200 bg-emerald-50 text-emerald-600 hover:bg-emerald-100 dark:border-emerald-900/40 dark:bg-emerald-950/40 dark:text-emerald-400"
+							}`}
+						>
+							{bulkToggling ? (
+								<Loader2 className="size-3.5 animate-spin" />
+							) : (
+								<Power className="size-3.5" />
+							)}
+							<span>{allActive ? "Անջատել Բոլորը" : "Միացնել Բոլորը"}</span>
+						</button>
+
+						<button
+							type="button"
+							onClick={() => void reload()}
+							title="Թարմացնել"
+							aria-label="Թարմացնել"
+							className="grid size-9 shrink-0 place-items-center rounded-xl border border-slate-200 bg-white text-slate-500 shadow-xs transition-colors hover:bg-slate-50 hover:text-slate-700 cursor-pointer dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400 dark:hover:bg-slate-800"
+						>
+							<RotateCcw className={`size-3.5 ${loading ? "animate-spin" : ""}`} />
+						</button>
+					</div>
 				</div>
 
-				<div className="flex flex-wrap items-center gap-2.5">
-					<button
-						type="button"
-						disabled={bulkToggling || students.length === 0}
-						onClick={() => handleBulkToggle(!allActive)}
-						className={`flex items-center gap-2 rounded-2xl border px-3.5 py-2 text-xs font-bold transition-all ${
-							allActive
-								? "border-rose-200 bg-rose-50 text-rose-600 hover:bg-rose-100 dark:border-rose-900/40 dark:bg-rose-950/40 dark:text-rose-400"
-								: "border-emerald-200 bg-emerald-50 text-emerald-600 hover:bg-emerald-100 dark:border-emerald-900/40 dark:bg-emerald-950/40 dark:text-emerald-400"
-						} ${bulkToggling ? "opacity-60 cursor-not-allowed" : ""}`}
-					>
-						{bulkToggling ? (
-							<Loader2 className="size-3.5 animate-spin" />
-						) : (
-							<Power className="size-3.5" />
-						)}
-						<span>{allActive ? "Անջատել Բոլորը" : "Միացնել Բոլորը"}</span>
-					</button>
-
+				<div className="flex flex-col gap-2.5 rounded-2xl border border-slate-200/80 bg-white p-3 shadow-xs dark:border-slate-800 dark:bg-slate-900/60 md:flex-row md:items-center">
 					<SearchInput
 						value={search}
 						onChange={(v) => {
@@ -89,53 +103,50 @@ export function StudentAnalyticsManagerView({
 							setCurrentPage(1);
 						}}
 						placeholder="Որոնել ուսանողին..."
+						className="w-full md:flex-1"
+						inputClassName="h-10 w-full rounded-xl border border-slate-200/90 bg-slate-50/70 pl-10 pr-4 text-xs font-medium text-slate-900 placeholder:text-slate-400 outline-none transition-colors focus:border-accent focus:bg-white focus:ring-2 focus:ring-accent/10 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
 					/>
 
-					{studentGroups.length > 0 && (
+					<div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:flex md:shrink-0 md:items-center">
+						{studentGroups.length > 0 && (
+							<CustomSelect
+								variant="field"
+								className="w-full md:w-48"
+								buttonClassName="h-10 py-0 text-xs font-semibold bg-slate-50/70 dark:bg-slate-900"
+								ariaLabel="Խմբի ընտրություն"
+								value={selectedGroupId}
+								onChange={(val) => {
+									setSelectedGroupId(val);
+									setCurrentPage(1);
+								}}
+								options={[
+									{ value: "all", label: "Բոլոր Խմբերը" },
+									...studentGroups.map((group) => ({
+										value: String(group.id),
+										label: group.title,
+									})),
+								]}
+							/>
+						)}
+
 						<CustomSelect
 							variant="field"
-							className="w-44"
-							ariaLabel="Խմբի ընտրություն"
-							value={selectedGroupId}
+							className="w-full md:w-40"
+							buttonClassName="h-10 py-0 text-xs font-semibold bg-slate-50/70 dark:bg-slate-900"
+							ariaLabel="Կարգավիճակի ֆիլտր"
+							value={selectedStatus}
 							onChange={(val) => {
-								setSelectedGroupId(val);
+								setSelectedStatus(val);
 								setCurrentPage(1);
 							}}
 							options={[
-								{ value: "all", label: "Բոլոր Խմբերը" },
-								...studentGroups.map((group) => ({
-									value: String(group.id),
-									label: group.title,
-								})),
+								{ value: "all", label: "Բոլորը" },
+								{ value: "improving", label: "Աճող" },
+								{ value: "risk", label: "Ռիսկային" },
+								{ value: "stagnant", label: "Կայուն" },
 							]}
 						/>
-					)}
-
-					<CustomSelect
-						variant="field"
-						className="w-40"
-						ariaLabel="Կարգավիճակի ֆիլտր"
-						value={selectedStatus}
-						onChange={(val) => {
-							setSelectedStatus(val);
-							setCurrentPage(1);
-						}}
-						options={[
-							{ value: "all", label: "Բոլորը" },
-							{ value: "improving", label: "Աճող" },
-							{ value: "risk", label: "Ռիսկային" },
-							{ value: "stagnant", label: "Կայուն" },
-						]}
-					/>
-
-					<button
-						type="button"
-						onClick={() => void reload()}
-						title="Թարմացնել"
-						className="grid size-9 place-items-center rounded-2xl border border-slate-200 bg-white text-slate-500 hover:bg-slate-50 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400"
-					>
-						<RotateCcw className={`size-3.5 ${loading ? "animate-spin" : ""}`} />
-					</button>
+					</div>
 				</div>
 			</div>
 

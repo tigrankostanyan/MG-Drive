@@ -73,7 +73,7 @@ export function ScrollToTopButton({ onScrollTop }: { onScrollTop: () => void }) 
 				height={BUTTON_SIZE}
 				viewBox={`0 0 ${BUTTON_SIZE} ${BUTTON_SIZE}`}
 				aria-hidden="true"
-				className="pointer-events-none absolute inset-0 -rotate-90"
+				className="pointer-events-none absolute inset-0 size-full -rotate-90"
 			>
 				<circle
 					cx={BUTTON_SIZE / 2}

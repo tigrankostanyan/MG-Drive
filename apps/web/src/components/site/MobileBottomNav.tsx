@@ -121,7 +121,7 @@ export function MobileBottomNav() {
 		<nav
 			aria-label="Հիմնական նավիգացիա"
 			style={{ transform: "translateZ(0)", contain: "layout style" }}
-			className="min-[576px]:hidden fixed inset-x-0 bottom-0 z-[58] pointer-events-none px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+			className="min-[576px]:hidden fixed inset-x-0 bottom-0 z-[58] pointer-events-none px-2 min-[340px]:px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
 		>
 			<div
 				className="relative mx-auto w-full max-w-[430px] pointer-events-auto select-none"
@@ -206,7 +206,7 @@ export function MobileBottomNav() {
 								</span>
 								<span
 									className={cn(
-										"max-w-full truncate px-0.5 text-[11px] leading-none tracking-[-0.01em] transition-colors duration-300",
+										"max-w-full truncate px-0.5 text-[10px] min-[340px]:text-[11px] leading-none tracking-[-0.01em] transition-colors duration-300",
 										isActive ? "font-bold text-slate-900" : "font-medium text-slate-500",
 									)}
 								>

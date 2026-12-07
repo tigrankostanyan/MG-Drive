@@ -15,7 +15,7 @@ export function OverviewTabHero({
 	allTopicsDone,
 }: OverviewTabHeroProps) {
 	return (
-		<div className="relative overflow-hidden rounded-3xl bg-slate-950/95 p-6 sm:p-8 text-white shadow-[0_20px_50px_-10px_rgba(0,0,0,0.45)] border border-white/10">
+		<div className="relative overflow-hidden rounded-3xl bg-slate-950/95 p-4 min-[360px]:p-6 sm:p-8 text-white shadow-[0_20px_50px_-10px_rgba(0,0,0,0.45)] border border-white/10">
 			<div className="absolute top-0 left-1/4 right-1/4 h-[1px] bg-gradient-to-r from-transparent via-white/25 to-transparent pointer-events-none" />
 
 			<div className="absolute -right-16 -top-16 size-64 rounded-full bg-blue-600/20 blur-3xl pointer-events-none" />
@@ -28,11 +28,11 @@ export function OverviewTabHero({
 					</div>
 
 					<div>
-						<div className="inline-flex items-center gap-1.5 rounded-full bg-blue-500/15 px-3 py-1 text-xs font-bold text-blue-300 backdrop-blur-sm border border-blue-400/25 mb-2">
-							<Sparkles className="size-3 text-amber-300" />
+						<div className="inline-flex max-w-full flex-wrap items-center justify-center gap-1.5 rounded-full bg-blue-500/15 px-3 py-1 text-xs font-bold text-blue-300 backdrop-blur-sm border border-blue-400/25 mb-2">
+							<Sparkles className="size-3 shrink-0 text-amber-300" />
 							<span>Ուսումնական առաջընթաց · {progressPercent}%</span>
 						</div>
-						<h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+						<h2 className="text-xl sm:text-3xl font-black text-white tracking-tight break-words">
 							Բարի վերադարձ, {displayName.split(" ")[0]}!
 						</h2>
 						<p className="mt-1.5 max-w-md text-xs sm:text-sm leading-relaxed text-slate-300 font-medium">

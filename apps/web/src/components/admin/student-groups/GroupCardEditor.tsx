@@ -39,21 +39,23 @@ export function GroupCardEditor({
 	if (isEditingSchedule) {
 		return (
 			<div className="mt-4 space-y-3">
-				<div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-					<div className="block">
-						<span className="mb-1 block text-xs font-bold text-slate-500">Ակտիվանում է</span>
+				<div className="grid grid-cols-2 gap-2.5">
+					<div className="min-w-0">
+						<span className="mb-1 block text-xs font-bold text-slate-500">Սկիզբ</span>
 						<DateTimePicker
 							value={form.activeFrom}
 							onChange={(val) => onFormChange("activeFrom", val)}
-							placeholder="Ընտրեք սկիզբը"
+							placeholder="Սկիզբ"
+							align="start"
 						/>
 					</div>
-					<div className="block">
-						<span className="mb-1 block text-xs font-bold text-slate-500">Անջատվում է</span>
+					<div className="min-w-0">
+						<span className="mb-1 block text-xs font-bold text-slate-500">Ավարտ</span>
 						<DateTimePicker
 							value={form.activeUntil}
 							onChange={(val) => onFormChange("activeUntil", val)}
-							placeholder="Ընտրեք ավարտը"
+							placeholder="Ավարտ"
+							align="end"
 						/>
 					</div>
 				</div>

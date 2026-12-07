@@ -1,8 +1,8 @@
 import * as THREE from "three";
 
 export const CAMERA_FOV = 42;
-export const CARD_W = 3.9;
-export const CARD_H = 2.45;
+export const CARD_W = 5.6;
+export const CARD_H = 3.5;
 export const CARD_GAP = 0.08;
 export const CARD_STEP = CARD_W + CARD_GAP;
 export const SEGS_X = 20;

@@ -86,7 +86,7 @@ export function Program({ cards }: { cards?: ProgramCardItem[] | null }) {
 					{items.map((card, idx) => (
 						<RevealOnScroll key={card.key} delay={idx * 35} distance={68}>
 							<Link
-								to="/how-it-works"
+								to="/contact"
 								className="group relative grid grid-cols-1 lg:grid-cols-12 items-center gap-5 lg:gap-8 py-8 sm:py-10 px-3 sm:px-5 -mx-3 sm:-mx-5 rounded-3xl transition-all duration-300 hover:bg-white dark:hover:bg-white/[0.04] hover:shadow-[0_14px_40px_-20px_rgba(15,23,42,0.12)]"
 							>
 								<div className="lg:col-span-4 flex items-center gap-3 sm:gap-4 min-w-0">
@@ -104,7 +104,7 @@ export function Program({ cards }: { cards?: ProgramCardItem[] | null }) {
 									</div>
 								</div>
 
-								<div className="lg:col-span-3 flex items-baseline gap-2 pl-8 sm:pl-10 lg:pl-0">
+								<div className="lg:col-span-3 flex items-baseline gap-2 pl-0 min-[360px]:pl-8 sm:pl-10 lg:pl-0">
 									<span className="font-display text-3xl sm:text-5xl lg:text-[52px] font-black tracking-tight text-slate-950 dark:text-white tabular-nums">
 										{card.value}
 									</span>
@@ -113,7 +113,7 @@ export function Program({ cards }: { cards?: ProgramCardItem[] | null }) {
 									</span>
 								</div>
 
-								<div className="lg:col-span-5 flex items-center justify-between gap-3 sm:gap-4 pl-8 sm:pl-10 lg:pl-0">
+								<div className="lg:col-span-5 flex items-center justify-between gap-3 sm:gap-4 pl-0 min-[360px]:pl-8 sm:pl-10 lg:pl-0">
 									<div className="space-y-1 min-w-0">
 										<p className="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-200">
 											{card.schedule}

@@ -78,8 +78,10 @@ export function StudentGroupCard({
 					className="rounded text-accent focus:ring-0"
 				/>
 			</div>
-			<div className={`mb-4 ${enabled ? "pr-8 pl-8" : "pr-8"}`}>
-				<GroupCardBadges group={group} schedule={schedule} />
+			<div className="mb-4">
+				<div className={enabled ? "pr-8 pl-8" : "pr-8"}>
+					<GroupCardBadges group={group} schedule={schedule} />
+				</div>
 				<GroupCardEditor
 					isEditingTitle={isEditingTitle}
 					isEditingSchedule={isEditingSchedule}
@@ -88,7 +90,7 @@ export function StudentGroupCard({
 					onFormChange={onFormChange}
 				/>
 				{!isEditing && (
-					<div className="mt-2">
+					<div className={`mt-2 ${enabled ? "pr-8 pl-8" : "pr-8"}`}>
 						<h3 className="font-extrabold text-slate-900 dark:text-white text-lg leading-tight">
 							{group.title}
 						</h3>

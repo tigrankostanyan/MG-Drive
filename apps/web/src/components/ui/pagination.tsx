@@ -88,12 +88,12 @@ export function Pagination({
 					)}
 				</div>
 			</div>
-			<div className="flex items-center gap-1.5">
+			<div className="flex flex-wrap items-center justify-center gap-1 sm:gap-1.5">
 				<button
 					type="button"
 					onClick={() => onPageChange(currentPage - 1)}
 					disabled={currentPage === 1}
-					className="grid size-8 place-items-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 disabled:pointer-events-none disabled:opacity-50 dark:text-slate-400 dark:hover:bg-slate-800"
+					className="grid size-7 sm:size-8 place-items-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 disabled:pointer-events-none disabled:opacity-50 dark:text-slate-400 dark:hover:bg-slate-800"
 				>
 					<ChevronLeft className="size-4" />
 				</button>
@@ -107,7 +107,7 @@ export function Pagination({
 							type="button"
 							key={key}
 							onClick={() => onPageChange(value)}
-							className={`grid size-8 place-items-center rounded-full text-xs font-extrabold transition-all ${
+							className={`grid size-7 sm:size-8 place-items-center rounded-full text-xs font-extrabold transition-all ${
 								currentPage === value
 									? "bg-[image:var(--gradient-accent)] text-white shadow-md shadow-accent/25"
 									: "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
@@ -121,7 +121,7 @@ export function Pagination({
 					type="button"
 					onClick={() => onPageChange(currentPage + 1)}
 					disabled={currentPage === totalPages}
-					className="grid size-8 place-items-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 disabled:pointer-events-none disabled:opacity-50 dark:text-slate-400 dark:hover:bg-slate-800"
+					className="grid size-7 sm:size-8 place-items-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 disabled:pointer-events-none disabled:opacity-50 dark:text-slate-400 dark:hover:bg-slate-800"
 				>
 					<ChevronRight className="size-4" />
 				</button>

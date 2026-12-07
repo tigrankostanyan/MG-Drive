@@ -41,28 +41,30 @@ export function GroupQuestionsListView({
 
 	return (
 		<>
-			<div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-				<SearchInput value={search} onChange={setSearch} placeholder="Որոնել խմբեր..." />
+			<div className="space-y-2.5">
+				<div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+					<SearchInput value={search} onChange={setSearch} placeholder="Որոնել խմբեր..." />
+					<div className="flex flex-wrap items-center gap-2.5">
+						<SortSelect options={SORT_OPTIONS} value={sortBy} onChange={handleSortChange} />
+						<button
+							type="button"
+							onClick={() => {
+								setEditingId(null);
+								setFormTitle("");
+								setFormText("");
+								setAdding(true);
+							}}
+							className="inline-flex h-10 w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[image:var(--gradient-accent)] px-4 text-xs font-bold text-white shadow-md shadow-accent/25 hover:brightness-110 cursor-pointer"
+						>
+							<Plus className="size-4 shrink-0" /> Ավելացնել Թեմատիկ Խումբ
+						</button>
+					</div>
+				</div>
 				{!canReorder && (
 					<p className="text-xs font-semibold text-slate-400">
 						* Քաշել-թողնելի հերթականությունը հասանելի է միայն որոնումն անջատելիս
 					</p>
 				)}
-				<div className="flex items-center gap-3">
-					<SortSelect options={SORT_OPTIONS} value={sortBy} onChange={handleSortChange} />
-					<button
-						type="button"
-						onClick={() => {
-							setEditingId(null);
-							setFormTitle("");
-							setFormText("");
-							setAdding(true);
-						}}
-						className="flex items-center gap-2 rounded-2xl bg-[image:var(--gradient-accent)] px-4 py-2.5 text-xs font-bold text-white shadow-md shadow-accent/25 hover:brightness-110"
-					>
-						<Plus className="size-4" /> Ավելացնել Թեմատիկ Խումբ
-					</button>
-				</div>
 			</div>
 			{adding && (
 				<InlineAddForm

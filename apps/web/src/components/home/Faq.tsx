@@ -129,11 +129,11 @@ export function Faq({ initialFaqs }: { initialFaqs?: FaqItemData[] }) {
 										loading="lazy"
 										decoding="async"
 										draggable={false}
-										className="w-full h-auto scale-105 lg:scale-110 object-contain select-none mix-blend-multiply dark:mix-blend-normal"
+										className="w-full h-auto sm:scale-105 lg:scale-110 object-contain select-none mix-blend-multiply dark:mix-blend-normal"
 									/>
 								</div>
 
-								<div className="mt-6 inline-flex flex-wrap items-center justify-center gap-3 rounded-full border border-slate-200/80 dark:border-white/12 bg-slate-50/90 dark:bg-white/[0.04] pl-5 pr-2 py-2 shadow-xs">
+								<div className="mt-6 inline-flex max-w-full flex-wrap items-center justify-center gap-2.5 sm:gap-3 rounded-2xl sm:rounded-full border border-slate-200/80 dark:border-white/12 bg-slate-50/90 dark:bg-white/[0.04] px-3.5 py-2 sm:pl-5 sm:pr-2 shadow-xs">
 									<span className="text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-300">
 										Ունե՞ք այլ հարց
 									</span>

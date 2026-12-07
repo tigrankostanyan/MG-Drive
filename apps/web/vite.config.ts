@@ -88,6 +88,7 @@ export default defineConfig(async ({ command, mode }) => {
 		server: {
 			host: "::",
 			port: 8080,
+			allowedHosts: [".trycloudflare.com"],
 			proxy: {
 				"/api": {
 					target: env.API_URL || "http://localhost:3300",

@@ -12,7 +12,7 @@ export function ContactSocial({ contact }: { contact: ContactItem | null }) {
 			<p className="text-xs font-bold uppercase tracking-wider text-slate-600 mb-3">
 				Սոցիալական ցանցեր
 			</p>
-			<div className="flex items-center gap-2.5">
+			<div className="flex flex-wrap items-center gap-2.5">
 				{facebook && (
 					<a
 						href={facebook}

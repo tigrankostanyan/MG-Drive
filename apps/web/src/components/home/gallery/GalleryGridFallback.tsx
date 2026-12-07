@@ -1,5 +1,6 @@
 import { Maximize2 } from "lucide-react";
 import type { GalleryCard } from "../gallery-data";
+import { GALLERY_BOTTOM_TEXT, GALLERY_TOP_TEXT } from "./gallery-config";
 
 interface GalleryGridFallbackProps {
 	items: GalleryCard[];
@@ -19,7 +20,7 @@ export function GalleryGridFallback({ items, onSelect }: GalleryGridFallbackProp
 						</span>
 					</div>
 					<h2 className="font-display text-3xl sm:text-5xl lg:text-[56px] font-black tracking-tight leading-[1.06] text-slate-950 dark:text-white">
-						Իրական կադրեր մեր դասերից<span className="text-primary">.</span>
+						{GALLERY_TOP_TEXT} <span className="text-primary">{GALLERY_BOTTOM_TEXT}</span>.
 					</h2>
 				</div>
 				<div className="inline-flex items-center gap-2 self-start sm:self-auto rounded-full border border-slate-200 dark:border-white/12 bg-white dark:bg-white/5 px-4 py-2 font-mono text-xs font-semibold text-slate-700 dark:text-slate-300">

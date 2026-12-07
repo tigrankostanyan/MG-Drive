@@ -18,7 +18,7 @@ export function ContactUs() {
 				/>
 
 				<div className="container relative z-10 text-center">
-					<h1 className="font-display text-4xl sm:text-5xl lg:text-[56px] font-black text-slate-950 tracking-tight leading-[1.08] mb-5">
+					<h1 className="font-display text-3xl sm:text-5xl lg:text-[56px] font-black text-slate-950 tracking-tight leading-[1.08] mb-5">
 						Կապ մեզ հետ
 					</h1>
 

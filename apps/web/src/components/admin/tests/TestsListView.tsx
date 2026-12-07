@@ -27,7 +27,7 @@ export function TestsListView({
 						list.setFormTitle("");
 						list.setAdding(true);
 					}}
-					className="flex items-center gap-2 rounded-2xl bg-[image:var(--gradient-accent)] px-4 py-2.5 text-xs font-bold text-white shadow-md shadow-accent/25 hover:brightness-110"
+					className="inline-flex h-10 w-full sm:w-auto items-center justify-center gap-2 rounded-xl bg-[image:var(--gradient-accent)] px-4 text-xs font-bold text-white shadow-md shadow-accent/25 hover:brightness-110 cursor-pointer"
 				>
 					<Plus className="size-4" /> Ավելացնել Քննական Թեստ
 				</button>

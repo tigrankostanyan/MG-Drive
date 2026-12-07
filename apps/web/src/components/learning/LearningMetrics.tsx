@@ -8,7 +8,7 @@ export interface LearningMetricsProps {
 
 export function LearningMetrics({ metrics, watermarkIcon }: LearningMetricsProps) {
 	return (
-		<div className="relative overflow-hidden rounded-2xl lg:rounded-3xl bg-slate-950/90 dark:bg-slate-950/95 border border-white/10 p-6 sm:p-7 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.45)] backdrop-blur-xl">
+		<div className="relative overflow-hidden rounded-2xl lg:rounded-3xl bg-slate-950/90 dark:bg-slate-950/95 border border-white/10 p-4 min-[360px]:p-6 sm:p-7 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.45)] backdrop-blur-xl">
 			<div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
 			<div className="pointer-events-none absolute -right-10 -bottom-10 w-72 h-72 bg-blue-600/15 rounded-full blur-3xl" />
 			<div className="pointer-events-none absolute top-1/2 -translate-y-1/2 right-6 text-white/[0.03]">
@@ -19,7 +19,7 @@ export function LearningMetrics({ metrics, watermarkIcon }: LearningMetricsProps
 				{metrics.map((metric) => (
 					<div
 						key={metric.label}
-						className="p-3 sm:p-4 lg:px-8 first:pl-0 last:pr-0 select-none flex flex-col justify-center"
+						className="py-3 first:pt-0 last:pb-0 sm:p-4 lg:px-8 sm:first:pl-0 sm:last:pr-0 select-none flex flex-col justify-center"
 					>
 						<div className="flex items-baseline gap-2">
 							<span className="text-3xl sm:text-4xl lg:text-[42px] font-black tracking-tight text-white tabular-nums leading-none">

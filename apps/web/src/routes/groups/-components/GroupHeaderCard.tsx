@@ -8,7 +8,7 @@ export function GroupHeaderCard({ runner }: { runner: GroupRunner }) {
 		runner;
 
 	return (
-		<div className="w-full bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-xs sm:shadow-sm p-6 sm:p-7 lg:p-8">
+		<div className="w-full bg-white dark:bg-slate-900 rounded-2xl sm:rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-xs sm:shadow-sm p-4 min-[360px]:p-5 sm:p-7 lg:p-8">
 			<div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
 				<div className="space-y-2">
 					<div className="flex items-center gap-2 mb-2">
@@ -29,7 +29,7 @@ export function GroupHeaderCard({ runner }: { runner: GroupRunner }) {
 						</span>
 					</div>
 
-					<h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
+					<h1 className="text-xl sm:text-3xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight break-words">
 						{group.title}
 					</h1>
 

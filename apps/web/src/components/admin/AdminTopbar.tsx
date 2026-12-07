@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from "react";
 import type { AdminNotificationsState } from "@/hooks/use-admin-notifications";
 import { NotificationsMenu } from "./topbar/NotificationsMenu";
 import { ProfileMenu } from "./topbar/ProfileMenu";
-import { TopbarSearch } from "./topbar/TopbarSearch";
 import { TopbarTitle } from "./topbar/TopbarTitle";
 import type { TabType } from "./types";
 
@@ -52,29 +51,26 @@ export function AdminTopbar({
 				</button>
 				<TopbarTitle activeTab={activeTab} />
 			</div>
-			<div className="flex shrink-0 items-center gap-2 sm:gap-3.5">
-				<TopbarSearch onSelectTab={onSelectTab} />
-				<div ref={menusRef} className="flex items-center gap-2 sm:gap-3.5">
-					<NotificationsMenu
-						notifications={notifications}
-						open={openMenu === "notifications"}
-						onToggle={() => {
-							setOpenMenu((cur) => {
-								const next = cur === "notifications" ? null : "notifications";
-								if (next === "notifications") notifications.markAllSeen();
-								return next;
-							});
-						}}
-						onClose={() => setOpenMenu(null)}
-						onSelectTab={onSelectTab}
-					/>
-					<ProfileMenu
-						open={openMenu === "profile"}
-						onToggle={() => setOpenMenu((cur) => (cur === "profile" ? null : "profile"))}
-						onClose={() => setOpenMenu(null)}
-						onSelectTab={onSelectTab}
-					/>
-				</div>
+			<div ref={menusRef} className="flex shrink-0 items-center gap-2 sm:gap-3.5">
+				<NotificationsMenu
+					notifications={notifications}
+					open={openMenu === "notifications"}
+					onToggle={() => {
+						setOpenMenu((cur) => {
+							const next = cur === "notifications" ? null : "notifications";
+							if (next === "notifications") notifications.markAllSeen();
+							return next;
+						});
+					}}
+					onClose={() => setOpenMenu(null)}
+					onSelectTab={onSelectTab}
+				/>
+				<ProfileMenu
+					open={openMenu === "profile"}
+					onToggle={() => setOpenMenu((cur) => (cur === "profile" ? null : "profile"))}
+					onClose={() => setOpenMenu(null)}
+					onSelectTab={onSelectTab}
+				/>
 			</div>
 		</header>
 	);

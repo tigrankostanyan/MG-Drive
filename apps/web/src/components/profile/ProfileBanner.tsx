@@ -21,10 +21,10 @@ export function ProfileBanner({ isPro = false }: { isPro?: boolean }) {
 			/>
 
 			<div className="container h-full flex items-start justify-between relative z-10 pt-5 sm:pt-7">
-				<div className="flex items-center gap-2">
-					<div className="flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 backdrop-blur-md border border-white/15 text-white shadow-sm">
-						<Sparkles className="size-3.5 text-amber-300 animate-pulse" />
-						<span className="text-xs font-bold tracking-wide">
+				<div className="flex max-w-full items-center gap-2">
+					<div className="flex max-w-full items-center gap-2 rounded-full bg-white/10 px-3 sm:px-3.5 py-1.5 backdrop-blur-md border border-white/15 text-white shadow-sm">
+						<Sparkles className="size-3.5 shrink-0 text-amber-300 animate-pulse" />
+						<span className="truncate text-xs font-bold tracking-wide">
 							{isPro ? "MG Drive PRO Ուսումնական Պորտալ" : "MG Drive Ուսումնական Պորտալ"}
 						</span>
 					</div>

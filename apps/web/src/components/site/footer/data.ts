@@ -2,7 +2,6 @@ export const QUICK_LINKS = [
 	{ to: "/", label: "Գլխավոր" },
 	{ to: "/groups", label: "Խմբեր" },
 	{ to: "/tests", label: "Թեստեր" },
-	{ to: "/how-it-works", label: "Ուսուցման ընթացք" },
 ];
 
 /** In-page anchors on the home route — these sections already exist. */

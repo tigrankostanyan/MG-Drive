@@ -57,8 +57,7 @@ export function Steps() {
 			const { w: vw, h: vh } = viewportRef.current;
 			const isOverview = activeStepRef.current === -1;
 			const headerBottom = isOverview ? headerHeightRef.current + 24 : vw < 640 ? 74 : 58;
-			const bottomPad = vw < 640 ? 180 : 120;
-			const padX = Math.min(112, vw * 0.34);
+			const bottomPad = vw < 576 ? 220 : vw < 640 ? 180 : 120;
 
 			const placed: Array<{ idx: number; x: number; y: number; w: number; h: number }> = [];
 			projectedLabels.forEach((pt, idx) => {
@@ -75,7 +74,8 @@ export function Steps() {
 				const cached = pinSizesRef.current[idx];
 				const w = cached?.w || 160;
 				const h = cached?.h || 36;
-				const cx = Math.max(padX, Math.min(vw - padX, pt.x));
+				const halfW = Math.min(vw * 0.48, w * 0.5 + 8);
+				const cx = Math.max(halfW, Math.min(vw - halfW, pt.x));
 				let cy = Math.max(headerBottom, Math.min(vh - bottomPad, pt.y));
 
 				// Nudge overlapping overview badges apart so labels never collide.

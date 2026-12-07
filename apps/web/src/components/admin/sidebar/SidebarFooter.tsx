@@ -14,7 +14,7 @@ export function SidebarFooter({
 	return (
 		<div className="pt-6 border-t border-slate-100 dark:border-slate-800 space-y-1">
 			<Link
-				to="/how-it-works"
+				to="/contact"
 				className="flex items-center gap-3.5 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-500 hover:bg-slate-50 hover:text-slate-900 transition-colors dark:text-slate-400 dark:hover:bg-slate-800/60"
 			>
 				<HelpCircle className="size-4.5 text-slate-400" />

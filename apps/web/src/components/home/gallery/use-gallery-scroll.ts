@@ -118,14 +118,14 @@ export function useGalleryScroll({ refs, itemCount, staticFallback }: UseGallery
 				const exitSpanVw = isCompact ? 30 : 37;
 				const topX = -baseShiftVw + textGlide * glideSpanVw + textExit * exitSpanVw;
 				const bottomX = baseShiftVw - textGlide * glideSpanVw - textExit * exitSpanVw;
-				const gapVh = isCompact ? 5.2 : 6.8;
+				const gapPct = 58;
 
 				if (refs.topLineRef.current) {
-					refs.topLineRef.current.style.transform = `translate3d(${topX}vw, calc(${-gapVh}vh + ${slideUpPx}px), 0) scale(${textScale})`;
+					refs.topLineRef.current.style.transform = `translate3d(${topX}vw, calc(${-gapPct}% + ${slideUpPx}px), 0) scale(${textScale})`;
 					refs.topLineRef.current.style.opacity = String(textOpacity);
 				}
 				if (refs.bottomLineRef.current) {
-					refs.bottomLineRef.current.style.transform = `translate3d(${bottomX}vw, calc(${gapVh}vh + ${slideUpPx}px), 0) scale(${textScale})`;
+					refs.bottomLineRef.current.style.transform = `translate3d(${bottomX}vw, calc(${gapPct}% + ${slideUpPx}px), 0) scale(${textScale})`;
 					refs.bottomLineRef.current.style.opacity = String(textOpacity);
 				}
 

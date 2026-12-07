@@ -21,9 +21,9 @@ export function FaqFilters({
 				<button
 					type="button"
 					onClick={onAdd}
-					className="flex items-center gap-1.5 whitespace-nowrap rounded-lg bg-[image:var(--gradient-accent)] px-3 py-1.5 text-xs font-bold text-white shadow-md shadow-accent/25 hover:brightness-110"
+					className="inline-flex h-10 w-full sm:w-auto items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-[image:var(--gradient-accent)] px-4 text-xs font-bold text-white shadow-md shadow-accent/25 hover:brightness-110 cursor-pointer"
 				>
-					<Plus className="size-3.5" />
+					<Plus className="size-4 shrink-0" />
 					Նոր Հարց
 				</button>
 			</div>

@@ -1,6 +1,5 @@
-/** Shared easing + layout constants for the gallery scroll choreography. */
-export const GALLERY_TOP_TEXT = "Իրական կադրեր";
-export const GALLERY_BOTTOM_TEXT = "մեր դասերից";
+export const GALLERY_TOP_TEXT = "Լուսանկարներ";
+export const GALLERY_BOTTOM_TEXT = "մեր առօրյայից";
 
 export const GALLERY_MARQUEE_TEXT =
 	"ԱՎՏՈԴՊՐՈՑ • ՈՒՍՈՒՑՈՂԱԿԱՆ ՎԱՐԺՈՒԹՅՈՒՆ • ԱՎՏՈԴՊՐՈՑ • ՈՒՍՈՒՑՈՂԱԿԱՆ ՎԱՐԺՈՒԹՅՈՒՆ •";

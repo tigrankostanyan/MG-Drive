@@ -17,15 +17,15 @@ function PrivacyPage() {
 	return (
 		<div className="min-h-screen bg-slate-50 dark:bg-slate-950 py-12 md:py-20 font-sans selection:bg-primary/20 selection:text-primary">
 			<div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-4xl">
-				<div className="bg-white dark:bg-slate-900 rounded-3xl shadow-sm ring-1 ring-slate-200 dark:ring-slate-800 p-8 md:p-12">
+				<div className="bg-white dark:bg-slate-900 rounded-3xl shadow-sm ring-1 ring-slate-200 dark:ring-slate-800 p-4 min-[360px]:p-6 sm:p-8 md:p-12">
 					<div className="mb-12 border-b border-slate-100 dark:border-slate-800 pb-10 text-center">
 						<div className="mx-auto w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-6">
 							<ShieldCheck className="w-8 h-8 text-primary" />
 						</div>
-						<h1 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white tracking-tight mb-4 break-words">
+						<h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-slate-900 dark:text-white tracking-tight mb-4 break-words">
 							Գաղտնիության Քաղաքականություն և Կանոններ
 						</h1>
-						<p className="text-slate-500 dark:text-slate-400 text-lg max-w-2xl mx-auto break-words">
+						<p className="text-slate-500 dark:text-slate-400 text-sm sm:text-lg max-w-2xl mx-auto break-words">
 							Մենք հոգ ենք տանում ձեր տվյալների անվտանգության մասին և խստորեն վերահսկում ենք կայքի
 							բնականոն աշխատանքը։ Խնդրում ենք ծանոթանալ կանոններին։
 						</p>

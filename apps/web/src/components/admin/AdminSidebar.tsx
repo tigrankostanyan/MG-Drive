@@ -101,6 +101,8 @@ export function AdminSidebar({
 
 	const navRef = useRef<HTMLElement | null>(null);
 	const hasMeasuredRef = useRef(false);
+	const skipNextIndicatorAnimRef = useRef(false);
+	const [isDraggingNav, setIsDraggingNav] = useState(false);
 	const [indicator, setIndicator] = useState<{
 		top: number;
 		height: number;
@@ -128,8 +130,9 @@ export function AdminSidebar({
 			node = node.offsetParent as HTMLElement | null;
 		}
 		const height = activeBtn.offsetHeight || 44;
-		const shouldAnimate = hasMeasuredRef.current;
+		const shouldAnimate = hasMeasuredRef.current && !skipNextIndicatorAnimRef.current;
 		hasMeasuredRef.current = true;
+		skipNextIndicatorAnimRef.current = false;
 		setIndicator((prev) => {
 			if (
 				prev.top === top &&
@@ -143,9 +146,29 @@ export function AdminSidebar({
 		});
 	}, [activeTab]);
 
+	const handleNavDragStart = useCallback(() => {
+		setIsDraggingNav(true);
+	}, []);
+
+	const handleNavDragEnd = useCallback(
+		(event: Parameters<typeof handleDragEnd>[0]) => {
+			skipNextIndicatorAnimRef.current = true;
+			setIsDraggingNav(false);
+			return handleDragEnd(event);
+		},
+		[handleDragEnd],
+	);
+
+	const handleNavDragCancel = useCallback(() => {
+		skipNextIndicatorAnimRef.current = true;
+		setIsDraggingNav(false);
+	}, []);
+
 	useIsoLayoutEffect(() => {
-		updateIndicator();
-	}, [updateIndicator, localItems]);
+		if (!isDraggingNav) {
+			updateIndicator();
+		}
+	}, [updateIndicator, localItems, isDraggingNav]);
 
 	useEffect(() => {
 		// Re-measure once after SortableGrid mounts its DndContext tree
@@ -173,26 +196,29 @@ export function AdminSidebar({
 				}`}
 			>
 				<div>
-					<SidebarBrand />
+					<SidebarBrand onSelectTab={onSelectTab} />
 					<nav ref={navRef} className="relative space-y-1.5">
 						<div
 							aria-hidden="true"
 							className={`pointer-events-none absolute inset-x-0 top-0 z-0 rounded-xl bg-primary shadow-md shadow-primary/30 ${
-								indicator.animate
+								indicator.animate && !isDraggingNav
 									? "transition-[transform,height,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
 									: "transition-none"
 							}`}
 							style={{
 								transform: `translate3d(0, ${indicator.top}px, 0)`,
 								height: `${indicator.height}px`,
-								opacity: indicator.visible ? 1 : 0,
+								opacity: indicator.visible && !isDraggingNav ? 1 : 0,
 							}}
 						/>
 						<SortableGrid
 							items={localItems}
 							enabled
+							strategy="vertical"
 							gridClassName="space-y-1.5"
-							onDragEnd={handleDragEnd}
+							onDragStart={handleNavDragStart}
+							onDragEnd={handleNavDragEnd}
+							onDragCancel={handleNavDragCancel}
 							renderItem={({ item, enabled, isOverlay, dragHandle }) => (
 								<SidebarItem
 									key={item.tabKey}
@@ -200,7 +226,8 @@ export function AdminSidebar({
 									def={menuDefs[item.tabKey]}
 									active={activeTab === item.tabKey}
 									enabled={enabled}
-									isOverlay={isOverlay}
+									isDragging={isOverlay}
+									isDraggingAny={isDraggingNav}
 									dragHandle={dragHandle}
 									onSelect={onSelectTab}
 								/>

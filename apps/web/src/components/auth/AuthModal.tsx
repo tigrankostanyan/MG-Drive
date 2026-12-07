@@ -119,7 +119,7 @@ export function AuthModal() {
 
 	return (
 		<div
-			className="fixed inset-0 z-[999] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-200"
+			className="fixed inset-0 z-[999] bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 animate-in fade-in duration-200"
 			onMouseDown={closeAuthModal}
 		>
 			<div
@@ -127,7 +127,7 @@ export function AuthModal() {
 				role="dialog"
 				aria-modal="true"
 				aria-label="Մուտք հաշիվ"
-				className="w-full max-w-[420px] rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl flex flex-col gap-5 p-6 sm:p-7 relative animate-in zoom-in-95 duration-200"
+				className="w-full max-w-[420px] max-h-[calc(100dvh-1.5rem)] overflow-y-auto rounded-3xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl flex flex-col gap-5 p-4 min-[360px]:p-6 sm:p-7 relative animate-in zoom-in-95 duration-200"
 				onMouseDown={(e) => e.stopPropagation()}
 			>
 				<button
@@ -186,7 +186,7 @@ export function AuthModal() {
 							)}
 						</button>
 
-						<div className="flex items-center justify-between text-xs text-slate-600 dark:text-slate-400 pt-1">
+						<div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-400 pt-1">
 							<button
 								type="button"
 								onClick={() => {
@@ -255,7 +255,7 @@ export function AuthModal() {
 								<button
 									type="button"
 									onClick={() => triggerGoogleLogin()}
-									className="group relative flex h-12 w-full max-w-[340px] items-center justify-center gap-3 overflow-hidden rounded-full border border-slate-400/80 bg-white px-6 text-[15px] font-semibold tracking-[-0.01em] text-slate-900 shadow-xs transition-all duration-200 ease-out hover:border-slate-500 hover:bg-slate-50/70 hover:shadow-md active:scale-[0.965] active:shadow-inner focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 dark:border-slate-600 dark:bg-slate-900 dark:text-white dark:hover:border-slate-500 dark:hover:bg-slate-800/80 cursor-pointer select-none"
+									className="group relative flex h-12 w-full max-w-[340px] items-center justify-center gap-2.5 sm:gap-3 overflow-hidden rounded-full border border-slate-400/80 bg-white px-4 sm:px-6 text-sm sm:text-[15px] font-semibold tracking-[-0.01em] text-slate-900 shadow-xs transition-all duration-200 ease-out hover:border-slate-500 hover:bg-slate-50/70 hover:shadow-md active:scale-[0.965] active:shadow-inner focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-offset-2 dark:border-slate-600 dark:bg-slate-900 dark:text-white dark:hover:border-slate-500 dark:hover:bg-slate-800/80 cursor-pointer select-none"
 								>
 									<span
 										aria-hidden="true"

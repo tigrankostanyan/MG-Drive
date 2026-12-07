@@ -5,7 +5,7 @@ const HTTP_OK = 200;
 const SECONDS_PER_HOUR = 3_600;
 
 /** Public, indexable routes — private screens are excluded on purpose. */
-const SITEMAP_PATHS = ["/", "/tests", "/groups", "/how-it-works", "/contact", "/privacy"];
+const SITEMAP_PATHS = ["/", "/tests", "/groups", "/contact", "/privacy"];
 
 const SITEMAP_HEADER =
 	'<?xml version="1.0" encoding="UTF-8"?>\n' +

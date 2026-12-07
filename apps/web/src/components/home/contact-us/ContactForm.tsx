@@ -29,7 +29,7 @@ export function ContactForm() {
 
 	return (
 		<div className="lg:col-span-7">
-			<div className="h-full rounded-3xl bg-[#f5f8ff] border border-blue-100/90 shadow-[0_20px_50px_-24px_rgba(37,99,235,0.12)] p-6 sm:p-8 lg:p-10 flex flex-col justify-center">
+			<div className="h-full rounded-3xl bg-[#f5f8ff] border border-blue-100/90 shadow-[0_20px_50px_-24px_rgba(37,99,235,0.12)] p-4 min-[360px]:p-6 sm:p-8 lg:p-10 flex flex-col justify-center">
 				<div className="mb-4">
 					<span className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-xs font-bold text-slate-700 border border-blue-100/80 shadow-[0_2px_10px_-4px_rgba(37,99,235,0.18)]">
 						<Sparkles className="size-3.5 text-primary" />
@@ -76,7 +76,7 @@ export function ContactForm() {
 									type="submit"
 									size="lg"
 									isLoading={isSubmitting}
-									className="w-full sm:w-auto pl-6 pr-2.5 gap-3 group"
+									className="w-full sm:w-auto px-4 sm:pl-6 sm:pr-2.5 gap-2 sm:gap-3 text-xs min-[360px]:text-sm group"
 								>
 									<span>Ուղարկել հաղորդագրություն</span>
 									<span className="size-8 rounded-full bg-white text-primary flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">

@@ -40,10 +40,10 @@ export function ContactMap({ contact }: { contact: ContactItem | null }) {
 						suppressHydrationWarning
 					/>
 
-					<div className="absolute bottom-4 left-4 right-4 sm:right-auto sm:bottom-6 sm:left-6 z-10 bg-white/95 backdrop-blur-md border border-slate-200/80 rounded-2xl p-3.5 sm:p-4 shadow-lg flex items-center justify-between gap-4">
-						<div className="flex items-center gap-3 min-w-0">
-							<div className="size-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0">
-								<MapPin className="size-5" />
+					<div className="absolute bottom-3 left-3 right-3 sm:right-auto sm:bottom-6 sm:left-6 z-10 bg-white/95 backdrop-blur-md border border-slate-200/80 rounded-2xl p-2.5 sm:p-4 shadow-lg flex items-center justify-between gap-2 sm:gap-4">
+						<div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+							<div className="size-9 sm:size-10 rounded-xl bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shrink-0">
+								<MapPin className="size-4.5 sm:size-5" />
 							</div>
 							<div className="min-w-0">
 								<p className="text-[11px] font-bold uppercase tracking-wider text-primary">

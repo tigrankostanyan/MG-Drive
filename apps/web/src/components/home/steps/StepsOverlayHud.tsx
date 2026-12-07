@@ -89,7 +89,7 @@ export function StepsOverlayHud({
 				})}
 			</div>
 
-			<div className="container relative pb-3 sm:pb-6">
+			<div className="container relative pb-24 min-[576px]:pb-4 sm:pb-6">
 				<div className="min-h-[84px] flex items-end">
 					{current && CurrentIcon ? (
 						<div

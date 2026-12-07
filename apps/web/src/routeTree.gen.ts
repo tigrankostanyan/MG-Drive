@@ -15,7 +15,6 @@ import { Route as AdminRouteImport } from './routes/admin'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as HealthRouteImport } from './routes/health'
-import { Route as HowItWorksRouteImport } from './routes/how-it-works'
 import { Route as MonitorRouteImport } from './routes/monitor'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ProfileRouteImport } from './routes/profile'
@@ -56,11 +55,6 @@ const ContactRoute = ContactRouteImport.update({
 const HealthRoute = HealthRouteImport.update({
   id: '/health',
   path: '/health',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HowItWorksRoute = HowItWorksRouteImport.update({
-  id: '/how-it-works',
-  path: '/how-it-works',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MonitorRoute = MonitorRouteImport.update({
@@ -126,7 +120,6 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/health': typeof HealthRoute
-  '/how-it-works': typeof HowItWorksRoute
   '/monitor': typeof MonitorRoute
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
@@ -146,7 +139,6 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/health': typeof HealthRoute
-  '/how-it-works': typeof HowItWorksRoute
   '/monitor': typeof MonitorRoute
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
@@ -167,7 +159,6 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/contact': typeof ContactRoute
   '/health': typeof HealthRoute
-  '/how-it-works': typeof HowItWorksRoute
   '/monitor': typeof MonitorRoute
   '/privacy': typeof PrivacyRoute
   '/profile': typeof ProfileRoute
@@ -189,7 +180,6 @@ export interface FileRouteTypes {
     | '/auth'
     | '/contact'
     | '/health'
-    | '/how-it-works'
     | '/monitor'
     | '/privacy'
     | '/profile'
@@ -209,7 +199,6 @@ export interface FileRouteTypes {
     | '/auth'
     | '/contact'
     | '/health'
-    | '/how-it-works'
     | '/monitor'
     | '/privacy'
     | '/profile'
@@ -229,7 +218,6 @@ export interface FileRouteTypes {
     | '/auth'
     | '/contact'
     | '/health'
-    | '/how-it-works'
     | '/monitor'
     | '/privacy'
     | '/profile'
@@ -250,7 +238,6 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   ContactRoute: typeof ContactRoute
   HealthRoute: typeof HealthRoute
-  HowItWorksRoute: typeof HowItWorksRoute
   MonitorRoute: typeof MonitorRoute
   PrivacyRoute: typeof PrivacyRoute
   ProfileRoute: typeof ProfileRoute
@@ -306,13 +293,6 @@ declare module '@tanstack/react-router' {
       path: '/health'
       fullPath: '/health'
       preLoaderRoute: typeof HealthRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/how-it-works': {
-      id: '/how-it-works'
-      path: '/how-it-works'
-      fullPath: '/how-it-works'
-      preLoaderRoute: typeof HowItWorksRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/monitor': {
@@ -402,7 +382,6 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   ContactRoute: ContactRoute,
   HealthRoute: HealthRoute,
-  HowItWorksRoute: HowItWorksRoute,
   MonitorRoute: MonitorRoute,
   PrivacyRoute: PrivacyRoute,
   ProfileRoute: ProfileRoute,

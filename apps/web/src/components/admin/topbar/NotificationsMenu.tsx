@@ -38,7 +38,7 @@ export function NotificationsMenu({
 				)}
 			</button>
 			{open && (
-				<div className="absolute right-0 mt-3 w-80 sm:w-96 rounded-2xl border border-slate-200 bg-white p-4 shadow-xl shadow-slate-900/10 z-50 tab-content-enter dark:border-slate-800 dark:bg-[#111622]">
+				<div className="fixed inset-x-3 top-[4.5rem] sm:absolute sm:inset-x-auto sm:top-auto sm:right-0 sm:mt-3 w-auto sm:w-96 rounded-2xl border border-slate-200 bg-white p-4 shadow-xl shadow-slate-900/10 z-50 tab-content-enter dark:border-slate-800 dark:bg-[#111622]">
 					<div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
 						<div className="flex items-center gap-2">
 							<h4 className="text-sm font-black text-slate-900 dark:text-white">Ծանուցումներ</h4>

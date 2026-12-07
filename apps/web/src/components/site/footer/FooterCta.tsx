@@ -14,8 +14,9 @@ export function FooterCta() {
 
 			<div className="container relative z-10 flex flex-col md:flex-row items-center justify-between gap-8 py-2">
 				<div className="flex flex-col text-slate-950 text-center md:text-left">
-					<h2 className="font-display text-2xl sm:text-3xl lg:text-4xl 2xl:text-[42px] font-black tracking-tight mb-2.5 text-slate-950">
-						Պատրա՞ստ եք սկսել <span className="text-primary">ձեր վարորդական ուղին</span>
+					<h2 className="font-display text-2xl sm:text-3xl lg:text-4xl 2xl:text-[42px] font-black tracking-tight leading-[1.12] mb-2.5 text-slate-950">
+						<span className="block">Պատրա՞ստ եք սկսել</span>
+						<span className="block text-primary">ձեր վարորդական ուղին</span>
 					</h2>
 					<p className="text-slate-600 text-base sm:text-lg 2xl:text-xl max-w-xl 2xl:max-w-2xl font-medium">
 						Կատարեք առաջին քայլը դեպի վստահ վարում։ Գրանցվեք այսօր։
