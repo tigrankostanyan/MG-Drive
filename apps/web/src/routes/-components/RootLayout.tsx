@@ -7,6 +7,7 @@ import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { MobileBottomNav } from "@/components/site/MobileBottomNav";
 import { PageLoader } from "@/components/site/PageLoader";
+import { PwaInstallDialog } from "@/components/site/PwaInstallDialog";
 import { ScrollToTopButton } from "@/components/site/ScrollToTopButton";
 import { ConfirmDialogProvider } from "@/components/ui/confirm-dialog";
 import { Toaster } from "@/components/ui/sonner";
@@ -185,6 +186,7 @@ export function RootLayout({
 					<AuthKickModal />
 					<DeferredAuthModal />
 					<AuthModalTriggerListener />
+					<PwaInstallDialog />
 					<Toaster />
 					{isAdminRoute ? (
 						<div className="min-h-screen w-full bg-[#F8FAFC] dark:bg-[#0B0F19] text-slate-900 dark:text-slate-100">

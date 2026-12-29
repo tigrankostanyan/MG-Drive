@@ -86,6 +86,7 @@ export const testResponseSchema = z
 				number: z.number().int(),
 				slug: z.string(),
 				type: z.string().optional(),
+				timeLimit: z.number().optional(),
 				questions: z.array(questionDataSchema).optional(),
 			})
 			.passthrough(),

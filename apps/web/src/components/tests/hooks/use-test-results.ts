@@ -1,3 +1,4 @@
+import { useQueryClient } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { toast } from "sonner";
 import { useAsyncSubmit } from "@/hooks/use-async-submit";
@@ -17,12 +18,14 @@ type TestResultsOptions = {
 export function useTestResults(opts: TestResultsOptions) {
 	const { testId, questions, answers, totalSeconds, timeLeftSeconds, setAskSave } = opts;
 	const [isSaved, setIsSaved] = useState(false);
+	const queryClient = useQueryClient();
 
 	const { isSubmitting, run } = useAsyncSubmit({
 		fallbackError: "Արդյունքը չպահպանվեց. Խնդրում ենք ստուգել ձեր ինտերնետային կապը:",
 		onSuccess: () => {
 			setIsSaved(true);
 			setAskSave(false);
+			void queryClient.invalidateQueries({ queryKey: ["profile"] });
 		},
 		onError: (message) => toast.error(message),
 	});

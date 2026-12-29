@@ -11,10 +11,11 @@ exports.getTests = catchAsync(async (req, res) => {
 });
 
 exports.submitResult = catchAsync(async (req, res) => {
-  const { testId, answers } = req.body || {};
+  const { testId, answers, time_spent: clientTimeSpent } = req.body || {};
   if (!testId || !answers || typeof answers !== "object") {
     throw new AppError("testId and answers are required", 400);
   }
+  const fallbackDuration = testService.sanitizeClientDuration(clientTimeSpent);
   const frozen = await testService.consumeFrozenResult(req.user.id, testId);
   let payload;
   if (frozen) {
@@ -23,12 +24,14 @@ exports.submitResult = catchAsync(async (req, res) => {
       score: frozen.score,
       correct_count: frozen.correct_count,
       wrong_count: frozen.wrong_count,
-      time_spent: frozen.time_spent,
+      time_spent: frozen.time_spent > 0 ? frozen.time_spent : fallbackDuration,
       status: frozen.score >= 80 ? "passed" : "failed",
     };
+    await testService.saveWrongQuestionIds(req.user.id, testId, frozen.wrongQuestionIds);
   } else {
     const graded = await testService.gradeAnswers(testId, answers);
-    const time_spent = await testService.consumeAttemptDuration(req.user.id, testId);
+    const serverDuration = await testService.consumeAttemptDuration(req.user.id, testId);
+    const time_spent = testService.resolveAttemptDuration(serverDuration, clientTimeSpent);
     payload = {
       testId,
       score: graded.score,
@@ -37,6 +40,7 @@ exports.submitResult = catchAsync(async (req, res) => {
       time_spent,
       status: graded.passed ? "passed" : "failed",
     };
+    await testService.saveWrongQuestionIds(req.user.id, testId, graded.wrongQuestionIds);
   }
   const result = await testService.saveResult(req.user.id, payload);
   res.status(201).json({ status: "success", saved: true, result });
@@ -44,14 +48,17 @@ exports.submitResult = catchAsync(async (req, res) => {
 
 exports.checkAnswers = catchAsync(async (req, res) => {
   const graded = await testService.gradeAnswers(req.params.id, req.body?.answers);
-  await testService.freezeCheckResult(req.user.id, req.params.id, graded);
+  await Promise.all([
+    testService.freezeCheckResult(req.user.id, req.params.id, graded, req.body?.time_spent),
+    testService.saveWrongQuestionIds(req.user.id, req.params.id, graded.wrongQuestionIds),
+  ]);
   res.status(200).json({ status: "success", results: graded.results });
 });
 
 exports.getTest = catchAsync(async (req, res) => {
   const isAdmin = req.user?.role === "admin";
   const { payload, fromCache } = await testService.getByIdCached(req.params.id, isAdmin);
-  if (!isAdmin && req.user?.id) {
+  if (req.user?.id) {
     await testService.recordAttemptStart(req.user.id, req.params.id);
   }
   res.status(200).json({

@@ -8,7 +8,7 @@ module.exports = {
   TESTS_PAGE_PREFIX: "tests:page",
   GROUPS_PAGE_PREFIX: "groups:page",
   // Long-lived metadata keys; every underlying mutation must invalidate these.
-  TESTS_ALL_METADATA_KEY: "tests:all:metadata",
+  TESTS_ALL_METADATA_KEY: "tests:all:metadata:v2",
   GROUPS_ALL_METADATA_KEY: "groups:all:metadata",
   QUESTIONS_ALL_KEY: "questions_all",
   CONTACTS_KEY: "contacts:data",

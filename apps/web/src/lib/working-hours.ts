@@ -30,10 +30,10 @@ const sortDays = (days: Weekday[]): Weekday[] =>
 /** Contact.workingHours is a JSON column. */
 export function normalizeWorkingHours(value: unknown): WorkingHoursRule[] {
 	let parsed = value;
-	if (typeof parsed === "string") {
+	for (let depth = 0; depth < 2 && typeof parsed === "string"; depth += 1) {
 		const trimmed = parsed.trim();
 		if (!trimmed) return [];
-		if (!trimmed.startsWith("[")) {
+		if (!trimmed.startsWith("[") && !trimmed.startsWith('"')) {
 			return [{ days: [], hours: trimmed }];
 		}
 		try {

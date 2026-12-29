@@ -10,7 +10,7 @@ import { fetchFaqs } from "@/lib/api/faq";
 import { getHeroSetting } from "@/lib/api/hero-setting";
 import { fetchProgramCards } from "@/lib/api/program-card";
 import { scrollToHomeSection } from "@/lib/nav-config";
-import { faqJsonLd, jsonLd, pageSeo, SITE_NAME, SITE_TAGLINE } from "@/lib/seo";
+import { faqJsonLd, jsonLd, pageSeo, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE } from "@/lib/seo";
 import { cachedPublic } from "@/lib/ssr-cache";
 
 const Gallery = lazy(() =>
@@ -23,8 +23,7 @@ const Faq = lazy(() => import("@/components/home/Faq").then((m) => ({ default: m
 
 const HOME_SEO = pageSeo({
 	title: `${SITE_NAME} — ${SITE_TAGLINE}`,
-	description:
-		"Ժամանակակից վարման դպրոց՝ տեսական խմբեր, քննական թեստեր և գործնական վարման դասեր Երևանում։",
+	description: SITE_DESCRIPTION,
 	path: "/",
 });
 

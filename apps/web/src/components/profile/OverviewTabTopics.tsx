@@ -6,8 +6,6 @@ import { toPercent } from "@/lib/utils";
 
 type OverviewTopics = NonNullable<ProfileData>["completedTopics"];
 
-const PERCENT_COMPLETE = 100;
-
 interface OverviewTabTopicsProps {
 	topics: OverviewTopics;
 	completedGroups: number;
@@ -44,9 +42,13 @@ export function OverviewTabTopics({
 			) : (
 				<div className="grid gap-3.5 sm:grid-cols-2 xl:grid-cols-3">
 					{topics.map((t) => {
-						const total = t.totalQuestions || t.answeredCount || 1;
-						const pct = toPercent(t.answeredCount, total);
-						const isCompleted = pct === PERCENT_COMPLETE;
+						const isCompleted =
+							typeof t.isCompleted === "boolean"
+								? t.isCompleted
+								: t.totalQuestions > 0 && t.answeredCount >= t.totalQuestions;
+						const total = t.totalQuestions > 0 ? t.totalQuestions : 0;
+						const rawPct = total > 0 ? toPercent(t.answeredCount, total) : 0;
+						const pct = isCompleted ? 100 : Math.min(99, rawPct);
 						return (
 							<div
 								key={t.groupId}

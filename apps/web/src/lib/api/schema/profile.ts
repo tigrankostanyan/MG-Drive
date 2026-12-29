@@ -7,6 +7,7 @@ export const profileResultSchema = z
 		testId: z.number(),
 		groupId: z.number().nullable(),
 		testTitle: z.string(),
+		testNumber: z.number().nullable().optional(),
 		groupTitle: z.string().nullable(),
 		score: z.number(),
 		correctCount: z.number(),
@@ -14,6 +15,7 @@ export const profileResultSchema = z
 		timeSpent: z.number().nullable(),
 		status: z.string(),
 		attempts: z.number().optional(),
+		wrongQuestionIds: z.array(z.number()).optional(),
 		createdAt: z.string(),
 	})
 	.passthrough();
@@ -38,6 +40,7 @@ export const profileCompletedTopicSchema = z
 		text: z.string().nullable().optional(),
 		answeredCount: z.number(),
 		totalQuestions: z.number(),
+		isCompleted: z.boolean().optional(),
 	})
 	.passthrough();
 
@@ -79,6 +82,7 @@ const profileProgressDataSchema = z
 					answeredCount: z.number(),
 					totalQuestions: z.number(),
 					hasProgress: z.boolean(),
+					isCompleted: z.boolean().optional(),
 					updatedAt: z.string().nullable(),
 				})
 				.passthrough(),

@@ -1,5 +1,10 @@
 import type { ContactMessagePayload } from "@/lib/api/contact";
 import { safeMailtoHref, safeTelHref } from "@/lib/safe-url";
+import type { WorkingHoursRule } from "@/lib/working-hours";
+
+export const DEFAULT_WORKING_HOURS: WorkingHoursRule[] = [
+	{ days: ["mon", "tue", "wed", "thu", "fri", "sat"], hours: "10:00 - 21:00" },
+];
 
 export const EMPTY_CONTACT_FORM: ContactMessagePayload = {
 	name: "",

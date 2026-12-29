@@ -8,6 +8,7 @@ import { friendlyError } from "@/lib/auth-errors";
 import { setSessionUser } from "@/lib/auth-session";
 import { notify } from "@/lib/notify";
 import { recordAudit } from "@/lib/observability/audit";
+import { logger } from "@/lib/observability/logger";
 import { useAuthModal } from "./auth-modal-context";
 import { useModalA11y } from "./use-modal-a11y";
 
@@ -73,7 +74,27 @@ export function AuthModal() {
 		}
 	};
 
-	const handleGoogleError = () => {
+	const handleGoogleError = (err?: { error?: string; error_description?: string }) => {
+		const code = err?.error?.toLowerCase() ?? "";
+		const desc = err?.error_description?.toLowerCase() ?? "";
+		const origin = typeof window !== "undefined" ? window.location.origin : "";
+		if (
+			code.includes("origin_mismatch") ||
+			desc.includes("origin_mismatch") ||
+			code.includes("redirect_uri_mismatch") ||
+			desc.includes("redirect_uri_mismatch")
+		) {
+			logger.warn("auth.google.origin_mismatch", "Google OAuth origin mismatch", {
+				origin,
+				error: err?.error,
+			});
+			recordAudit("auth.signin.google", "failure");
+			setError(
+				"Google մուտքի դոմենը չի համապատասխանում կարգավորումներին։ Խնդրում ենք մուտք գործել պաշտոնական HTTPS հասցեով։",
+			);
+			return;
+		}
+		recordAudit("auth.signin.google", "failure");
 		setError("Google-ով մուտքը ձախողվեց։ Խնդրում ենք կրկին փորձել։");
 	};
 
@@ -82,10 +103,10 @@ export function AuthModal() {
 		onSuccess: (response) => {
 			void handleGoogleCodeSuccess(response.code);
 		},
-		onError: handleGoogleError,
+		onError: (errorResponse) => handleGoogleError(errorResponse),
 		onNonOAuthError: (err) => {
 			if (err.type !== "popup_closed") {
-				handleGoogleError();
+				handleGoogleError({ error: err.type });
 			}
 		},
 	});

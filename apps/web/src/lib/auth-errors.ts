@@ -9,6 +9,9 @@ export function friendlyError(raw: unknown): string {
 	if (msg.toLowerCase().includes("csrf")) {
 		return "Անվտանգության նիշն սպառվել է։ Կատարվում է ավտոմատ վերագործարկում…";
 	}
+	if (msg.includes("origin_mismatch") || msg.includes("redirect_uri_mismatch")) {
+		return "Google մուտքի դոմենը չի համապատասխանում կարգավորումներին։ Խնդրում ենք մուտք գործել պաշտոնական HTTPS հասցեով։";
+	}
 	if (msg.includes("No credential") || msg.includes("credential")) {
 		return "Google-ից հավաստագիր չստացվեց։ Խնդրում ենք կրկին փորձել։";
 	}

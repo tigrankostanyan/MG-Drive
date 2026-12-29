@@ -8,9 +8,30 @@ import { requireAccessibleRole } from "@/lib/auth-guard";
 import { normalizeQuestion, normalizeQuestionOptions } from "@/lib/quiz";
 import { privateSeo } from "@/lib/seo";
 import { getStudentAccessInfo } from "@/lib/student-access";
+import { parseWrongIdsParam, type TestRunMode } from "@/lib/test-storage";
 import { TestRunnerView } from "./tests.$testId/-components/TestRunnerView";
 
+export interface TestRouteSearch {
+	mode?: TestRunMode;
+	wrong?: string;
+}
+
 export const Route = createFileRoute("/tests/$testId")({
+	validateSearch: (search: Record<string, unknown>): TestRouteSearch => {
+		const rawMode = search["mode"];
+		const rawWrong = search["wrong"];
+		const mode = rawMode === "mistakes" ? "mistakes" : undefined;
+		const wrong =
+			typeof rawWrong === "number" && Number.isFinite(rawWrong)
+				? String(rawWrong)
+				: typeof rawWrong === "string" && rawWrong.trim()
+					? rawWrong.trim()
+					: undefined;
+		return {
+			...(mode ? { mode } : {}),
+			...(wrong ? { wrong } : {}),
+		};
+	},
 	pendingComponent: QuizPageSkeleton,
 	pendingMs: 0,
 	beforeLoad: () => requireAccessibleRole("/tests"),
@@ -52,10 +73,14 @@ export const Route = createFileRoute("/tests/$testId")({
 
 function TestRunnerWrapper() {
 	const { testId } = Route.useParams();
+	const search = Route.useSearch();
 	const loaderData = Route.useLoaderData();
 	const { user, ready } = useSession();
 	const { openAuthModal } = useAuthModal();
 	const navigate = useNavigate();
+
+	const mode: TestRunMode = search.mode === "mistakes" ? "mistakes" : "full";
+	const wrongQuestionIds = parseWrongIdsParam(search.wrong);
 
 	// Wait for client session before rendering auth gate.
 	if (!ready) return <QuizPageSkeleton />;
@@ -101,5 +126,12 @@ function TestRunnerWrapper() {
 		);
 	}
 
-	return <TestRunnerView key={testId} loaderData={loaderData} />;
+	return (
+		<TestRunnerView
+			key={`${testId}:${mode}:${search.wrong ?? ""}`}
+			loaderData={loaderData}
+			mode={mode}
+			wrongQuestionIds={wrongQuestionIds}
+		/>
+	);
 }

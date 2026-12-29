@@ -1,12 +1,14 @@
 "use strict";
 const repo = require("../repositories/profile");
+const testService = require("./test");
 
-function formatResult(r, attempts = 1) {
+function formatResult(r, attempts = 1, wrongQuestionIds = []) {
   return {
     id: r.id,
     testId: r.testId,
     groupId: r.groupId,
     testTitle: r.test?.title || "Անհայտ թեստ",
+    testNumber: r.test?.number ?? null,
     groupTitle: r.group?.title || null,
     score: r.score,
     correctCount: r.correct_count,
@@ -14,6 +16,7 @@ function formatResult(r, attempts = 1) {
     timeSpent: r.time_spent,
     status: r.status,
     attempts,
+    wrongQuestionIds,
     createdAt: r.createdAt,
   };
 }
@@ -26,7 +29,16 @@ async function getLatestResultsPerTest(userId) {
     grouped.map((g) => [Number(g.latestId), Number(g.attempts) || 1]),
   );
   const rows = await repo.findResultsByIds(latestIds);
-  return rows.map((r) => formatResult(r, attemptsById.get(r.id) || 1));
+  const wrongLists = await Promise.all(
+    rows.map((r) =>
+      r.wrong_count > 0 && r.testId
+        ? testService.getWrongQuestionIds(userId, r.testId)
+        : Promise.resolve([]),
+    ),
+  );
+  return rows.map((r, idx) =>
+    formatResult(r, attemptsById.get(r.id) || 1, wrongLists[idx] || []),
+  );
 }
 
 async function getProfile(user) {
@@ -46,25 +58,26 @@ async function getProfile(user) {
   const questionCountByGroup = new Map(
     allGroups.map((g) => [g.id, parseInt(g.get("questionCount") || 0, 10)]),
   );
-  const completedRows = progressRows.filter(
+  const startedRows = progressRows.filter(
     (p) => Object.keys(typeof p.answers === "object" && p.answers ? p.answers : {}).length > 0,
   );
-  const totalGroups = allGroups.length;
-  const completedGroups = completedRows.length;
-  const progressPercent = totalGroups > 0 ? Math.round((completedGroups / totalGroups) * 100) : 0;
-
-  const completedTopics = completedRows.map((p) => {
-    const groupId = p.group?.id;
+  const completedTopics = startedRows.map((p) => {
+    const groupId = p.group?.id ?? p.groupId;
     const answeredCount = Object.keys(typeof p.answers === "object" && p.answers ? p.answers : {}).length;
+    const totalQuestions = questionCountByGroup.get(groupId) || 0;
     return {
       groupId,
       title: p.group?.title || "Անհայտ խումբ",
       number: p.group?.number ?? null,
       text: p.group?.text || null,
       answeredCount,
-      totalQuestions: questionCountByGroup.get(groupId) || answeredCount,
+      totalQuestions,
+      isCompleted: totalQuestions > 0 && answeredCount >= totalQuestions,
     };
   });
+  const totalGroups = allGroups.length;
+  const completedGroups = completedTopics.filter((t) => t.isCompleted).length;
+  const progressPercent = totalGroups > 0 ? Math.round((completedGroups / totalGroups) * 100) : 0;
 
   return {
     user,
@@ -105,6 +118,7 @@ async function getWrongAnswers(userId) {
       resultId: r.id,
       testId: r.testId,
       testTitle: r.test?.title,
+      testNumber: r.test?.number ?? null,
       wrongCount: r.wrong_count,
       correctCount: r.correct_count,
       score: r.score,
@@ -124,19 +138,22 @@ async function getProgress(userId) {
     const prog = progressByGroup.get(g.id);
     const answers = prog && typeof prog.answers === "object" && prog.answers ? prog.answers : {};
     const answeredCount = Object.keys(answers).length;
+    const totalQuestions = parseInt(g.get("questionCount") || 0, 10);
+    const isCompleted = totalQuestions > 0 && answeredCount >= totalQuestions;
     return {
       groupId: g.id,
       title: g.title,
       number: g.number,
       text: g.text || null,
       answeredCount,
-      totalQuestions: parseInt(g.get("questionCount") || 0, 10),
+      totalQuestions,
       hasProgress: answeredCount > 0,
+      isCompleted,
       updatedAt: prog?.updatedAt || null,
     };
   });
 
-  const completedGroups = progressData.filter((g) => g.hasProgress).length;
+  const completedGroups = progressData.filter((g) => g.isCompleted).length;
   const totalGroups = groups.length;
   return {
     progressPercent: totalGroups > 0 ? Math.round((completedGroups / totalGroups) * 100) : 0,

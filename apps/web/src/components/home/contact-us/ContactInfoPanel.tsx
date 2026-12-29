@@ -9,6 +9,7 @@ import {
 	DEFAULT_EMAIL,
 	DEFAULT_EMAIL_HREF,
 	DEFAULT_PHONE,
+	DEFAULT_WORKING_HOURS,
 	mailHref,
 } from "./data";
 
@@ -27,13 +28,12 @@ export function ContactInfoPanel({ contact }: { contact: ContactItem | null }) {
 	const addressDisplay = contact?.address || DEFAULT_ADDRESS;
 	const mapsUrl = getGoogleMapsUrl(addressDisplay);
 
-	const workingHoursRules = useMemo(
-		() =>
-			normalizeWorkingHours(contact?.workingHours).filter(
-				(rule) => rule.days.length > 0 || rule.hours.trim(),
-			),
-		[contact?.workingHours],
-	);
+	const workingHoursRules = useMemo(() => {
+		const normalized = normalizeWorkingHours(contact?.workingHours).filter(
+			(rule) => rule.days.length > 0 || rule.hours.trim(),
+		);
+		return normalized.length > 0 ? normalized : DEFAULT_WORKING_HOURS;
+	}, [contact?.workingHours]);
 
 	const handleCopyPhone = async () => {
 		const ok = await copyToClipboard(phoneDisplay);

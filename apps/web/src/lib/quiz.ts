@@ -9,6 +9,10 @@ const PERCENT_MAX = 100;
 export const TEST_MINUTES = 30;
 export const TEST_TOTAL_SECONDS = TEST_MINUTES * 60;
 
+export function getTestTimeLimitMinutes(test?: { timeLimit?: number | null } | null): number {
+	return test?.timeLimit && test.timeLimit > 0 ? test.timeLimit : TEST_MINUTES;
+}
+
 export const PASS_THRESHOLD_PERCENT = 80;
 export const MAX_ANSWER_CHANGES = 3;
 
@@ -100,8 +104,9 @@ export function isTestPassed(correct: number, total: number): boolean {
 }
 
 export function formatTimeSpent(totalSeconds: number): string {
-	const minutes = Math.floor(totalSeconds / 60);
-	const seconds = totalSeconds % 60;
+	const safeSeconds = Math.max(0, Math.round(Number.isFinite(totalSeconds) ? totalSeconds : 0));
+	const minutes = Math.floor(safeSeconds / 60);
+	const seconds = safeSeconds % 60;
 	return `${minutes > 0 ? `${minutes} ր ` : ""}${seconds} վրկ`;
 }
 

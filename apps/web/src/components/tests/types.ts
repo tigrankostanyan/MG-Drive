@@ -10,7 +10,7 @@ export type QuestionForm = {
 import type { QuestionData } from "@/lib/api/types";
 
 export interface TestRunnerLoaderData {
-	test: { id: number; title: string; number: number; slug: string };
+	test: { id: number; title: string; number: number; slug: string; timeLimit?: number };
 	questions: QuestionData[];
-	allTests: { id: number; title: string; number: number; slug: string }[];
+	allTests: { id: number; title: string; number: number; slug: string; timeLimit?: number }[];
 }

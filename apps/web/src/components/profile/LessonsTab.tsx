@@ -74,10 +74,12 @@ export function LessonsTab({ groups }: { groups: ProfileProgressGroup[] }) {
 				<div className="relative space-y-0 pl-2">
 					{pageItems.map((group, i) => {
 						const isCompleted =
-							group.hasProgress &&
-							(group.totalQuestions === 0 || group.answeredCount >= group.totalQuestions);
-						const total = group.totalQuestions || group.answeredCount;
-						const pct = toPercent(group.answeredCount, total);
+							typeof group.isCompleted === "boolean"
+								? group.isCompleted
+								: group.totalQuestions > 0 && group.answeredCount >= group.totalQuestions;
+						const total = group.totalQuestions > 0 ? group.totalQuestions : 0;
+						const rawPct = total > 0 ? toPercent(group.answeredCount, total) : 0;
+						const pct = isCompleted ? 100 : Math.min(99, rawPct);
 						const groupLabel = formatGroupLabel(group);
 						const groupText = group.text?.trim() || "";
 						return (

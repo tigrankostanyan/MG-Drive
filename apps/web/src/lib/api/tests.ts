@@ -38,10 +38,19 @@ export async function fetchTest(
 export async function checkTestAnswers(
 	testId: number | string,
 	answers: Record<number, number>,
+	timeSpent?: number,
 ): Promise<AnswerCheckResult[]> {
 	const res = await request<{ status?: string; results: AnswerCheckResult[] }>(
 		`/tests/${testId}/check`,
-		{ method: "POST", body: JSON.stringify({ answers }) },
+		{
+			method: "POST",
+			body: JSON.stringify({
+				answers,
+				...(typeof timeSpent === "number" && Number.isFinite(timeSpent)
+					? { time_spent: Math.max(0, Math.round(timeSpent)) }
+					: {}),
+			}),
+		},
 		answerCheckResponseSchema,
 	);
 	return res.results ?? [];

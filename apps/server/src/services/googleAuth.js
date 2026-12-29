@@ -19,16 +19,28 @@ function getGoogleClient() {
   return googleClient;
 }
 
-function getGoogleCodeClient() {
-  if (googleCodeClient) return googleCodeClient;
+function resolveAllowedRedirectUri(requested) {
+  if (!requested || requested === "postmessage") return "postmessage";
+  const configured = (process.env.GOOGLE_REDIRECT_URI || "").trim();
+  if (configured && requested === configured) return configured;
+  return "postmessage";
+}
+
+function getGoogleCodeClient(redirectUri = "postmessage") {
+  const safeRedirectUri = resolveAllowedRedirectUri(redirectUri);
   const clientId = process.env.GOOGLE_CLIENT_ID;
   const clientSecret = process.env.GOOGLE_CLIENT_SECRET;
   if (!clientId || !clientSecret) return null;
-  googleCodeClient = new OAuth2Client(clientId, clientSecret, "postmessage");
-  return googleCodeClient;
+  if (safeRedirectUri === "postmessage") {
+    if (!googleCodeClient) {
+      googleCodeClient = new OAuth2Client(clientId, clientSecret, "postmessage");
+    }
+    return googleCodeClient;
+  }
+  return new OAuth2Client(clientId, clientSecret, safeRedirectUri);
 }
 
-async function verifyGooglePayload({ credential, code }, req) {
+async function verifyGooglePayload({ credential, code, redirectUri }, req) {
   if (!credential && !code) {
     throw new AppError("Google credential or authorization code is required", 400);
   }
@@ -42,7 +54,7 @@ async function verifyGooglePayload({ credential, code }, req) {
       });
       return ticket.getPayload();
     }
-    const client = getGoogleCodeClient();
+    const client = getGoogleCodeClient(redirectUri);
     if (!client) throw new AppError("Google OAuth is not configured", 500);
     const { tokens } = await client.getToken(code);
     const ticket = await client.verifyIdToken({

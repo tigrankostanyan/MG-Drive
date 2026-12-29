@@ -12,11 +12,34 @@ const {
 } = require("../constants/cache");
 
 const PASS_THRESHOLD_PERCENT = 80;
+const TEST_TIME_LIMIT_MINUTES = 30;
+const TEST_TIME_LIMIT_SECONDS = TEST_TIME_LIMIT_MINUTES * 60;
 const MAX_RESULT_QUESTIONS = 100;
 const MAX_RESULT_SECONDS = 4 * 60 * 60;
+const CLIENT_DURATION_SKEW_SECONDS = 5;
 const ATTEMPT_KEY_PREFIX = "test-attempt:";
 const GRADED_KEY_PREFIX = "test-graded:";
+const WRONG_IDS_KEY_PREFIX = "test-wrong:";
 const FROZEN_GRADE_TTL_SECONDS = 900;
+const WRONG_IDS_TTL_SECONDS = 90 * 24 * 60 * 60;
+
+function sanitizeClientDuration(value, maxSeconds = TEST_TIME_LIMIT_SECONDS) {
+  const num = Number(value);
+  if (!Number.isFinite(num) || num <= 0) return 0;
+  return Math.min(maxSeconds, Math.max(0, Math.round(num)));
+}
+
+function resolveAttemptDuration(serverDuration, clientTimeSpent) {
+  const server = sanitizeClientDuration(serverDuration, TEST_TIME_LIMIT_SECONDS);
+  const client = sanitizeClientDuration(clientTimeSpent, TEST_TIME_LIMIT_SECONDS);
+  if (client > 0) {
+    if (server > 0 && client > server + CLIENT_DURATION_SKEW_SECONDS) {
+      return server;
+    }
+    return client;
+  }
+  return server;
+}
 
 function pickTestPayload(body = {}, { partial = false } = {}) {
   const payload = {};
@@ -65,7 +88,7 @@ async function listMetadata(page = 1, limit = 20) {
       number: plain.number,
       slug: plain.slug,
       questionCount: parseInt(plain.questionCount || 0, 10),
-      timeLimit: 20,
+      timeLimit: TEST_TIME_LIMIT_MINUTES,
     };
   });
 }
@@ -82,7 +105,7 @@ async function listMetadataCached(page = 1, limit = 20) {
   } catch {
     // Fall back to uncached MySQL when Redis is unavailable.
   }
-  const cacheKey = `tests:list:v${version}:p${page}:l${limit}`;
+  const cacheKey = `tests:list:s2:v${version}:p${page}:l${limit}`;
   const cached = await cache.get(cacheKey);
   if (cached) {
     metrics.trackCache(true);
@@ -117,7 +140,7 @@ async function listAllMetadata() {
       questionCount: parseInt(plain.questionCount || 0, 10),
       createdAt: plain.createdAt,
       updatedAt: plain.updatedAt,
-      timeLimit: 20,
+      timeLimit: TEST_TIME_LIMIT_MINUTES,
     };
   });
   await cache.set(TESTS_ALL_METADATA_KEY, tests, 3600);
@@ -146,6 +169,7 @@ function stripAnswers(test) {
   const base = typeof test.get === "function" ? test.get({ plain: true }) : test;
   return {
     ...base,
+    timeLimit: TEST_TIME_LIMIT_MINUTES,
     questions: test.questions.map((q) => {
       const data = typeof q.get === "function" ? q.get({ plain: true }) : q;
       const { correctAnswerIndex, explanation, ...rest } = data;
@@ -155,7 +179,7 @@ function stripAnswers(test) {
 }
 
 async function getByIdCached(id, isAdmin = false) {
-  const cacheKey = `test:${id}:v1:${isAdmin ? "admin" : "public"}`;
+  const cacheKey = `test:${id}:v2:${isAdmin ? "admin" : "public"}`;
   const cached = await cache.get(cacheKey);
   if (cached) {
     metrics.trackCache(true);
@@ -163,7 +187,8 @@ async function getByIdCached(id, isAdmin = false) {
   }
   metrics.trackCache(false);
   const test = await getById(id);
-  const payload = isAdmin ? test : stripAnswers(test);
+  const plainAdmin = typeof test.get === "function" ? { ...test.get({ plain: true }), timeLimit: TEST_TIME_LIMIT_MINUTES } : { ...test, timeLimit: TEST_TIME_LIMIT_MINUTES };
+  const payload = isAdmin ? plainAdmin : stripAnswers(test);
   await cache.set(cacheKey, payload, 60);
   return { payload, fromCache: false };
 }
@@ -188,8 +213,8 @@ async function update(id, body) {
   await cache.del(TESTS_ALL_METADATA_KEY);
   await Promise.all([
     redis.incr("tests:version"),
-    redis.del(`test:${id}:v1:public`),
-    redis.del(`test:${id}:v1:admin`),
+    redis.del(`test:${id}:v2:public`),
+    redis.del(`test:${id}:v2:admin`),
   ]).catch(() => {});
   return test;
 }
@@ -215,12 +240,14 @@ async function gradeAnswers(testId, answers) {
   const given = answers && typeof answers === "object" ? answers : {};
   let correctCount = 0;
   let answeredCount = 0;
+  const wrongQuestionIds = [];
   const results = questions.map((q) => {
     const selected = given[q.id];
     const answered = Number.isInteger(selected);
     const correct = answered && selected === q.correctAnswerIndex - 1;
     if (answered) answeredCount += 1;
     if (correct) correctCount += 1;
+    else if (answered) wrongQuestionIds.push(q.id);
     return {
       id: q.id,
       found: true,
@@ -233,6 +260,7 @@ async function gradeAnswers(testId, answers) {
   const score = total > 0 ? Math.round((correctCount / total) * 100) : 0;
   return {
     results,
+    wrongQuestionIds,
     correctCount,
     wrongCount: answeredCount - correctCount,
     score,
@@ -286,21 +314,52 @@ async function readAttemptDuration(userId, testId) {
   }
 }
 
-async function freezeCheckResult(userId, testId, graded) {
+async function freezeCheckResult(userId, testId, graded, clientTimeSpent = 0) {
   if (!userId || !testId || !graded) return;
-  const time_spent = await readAttemptDuration(userId, testId);
+  const serverDuration = await readAttemptDuration(userId, testId);
+  const time_spent = resolveAttemptDuration(serverDuration, clientTimeSpent);
   const snapshot = {
     score: graded.score,
     correct_count: graded.correctCount,
     wrong_count: graded.wrongCount,
     time_spent,
+    wrongQuestionIds: Array.isArray(graded.wrongQuestionIds) ? graded.wrongQuestionIds : [],
   };
   await redis
     .set(`${GRADED_KEY_PREFIX}${userId}:${testId}`, JSON.stringify(snapshot), {
-      NX: true,
       EX: FROZEN_GRADE_TTL_SECONDS,
     })
     .catch(() => {});
+}
+
+async function saveWrongQuestionIds(userId, testId, wrongQuestionIds) {
+  if (!userId || !testId) return;
+  const key = `${WRONG_IDS_KEY_PREFIX}${userId}:${testId}`;
+  const clean = Array.isArray(wrongQuestionIds)
+    ? Array.from(new Set(wrongQuestionIds.map(Number).filter((id) => Number.isInteger(id) && id > 0)))
+    : [];
+  try {
+    if (clean.length === 0) {
+      await redis.del(key);
+    } else {
+      await redis.set(key, JSON.stringify(clean), { EX: WRONG_IDS_TTL_SECONDS });
+    }
+  } catch {
+    // Ignore when Redis is unavailable.
+  }
+}
+
+async function getWrongQuestionIds(userId, testId) {
+  if (!userId || !testId) return [];
+  try {
+    const raw = await redis.get(`${WRONG_IDS_KEY_PREFIX}${userId}:${testId}`);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    return parsed.map(Number).filter((id) => Number.isInteger(id) && id > 0);
+  } catch {
+    return [];
+  }
 }
 
 async function consumeFrozenResult(userId, testId) {
@@ -346,10 +405,14 @@ module.exports = {
   update,
   remove,
   saveResult,
+  sanitizeClientDuration,
+  resolveAttemptDuration,
   recordAttemptStart,
   freezeCheckResult,
   consumeFrozenResult,
   consumeAttemptDuration,
+  saveWrongQuestionIds,
+  getWrongQuestionIds,
   getUserResults,
   deleteGroupResults,
 };

@@ -52,7 +52,7 @@ export function useFilteredTests(
 				buildRepresentations: buildTestReps,
 				matchesExtra: (t, raw) => {
 					const titleLower = t.title?.toLowerCase() ?? "";
-					return Boolean(titleLower && (titleLower.includes(raw) || raw.includes(titleLower)));
+					return Boolean(titleLower?.includes(raw));
 				},
 			}),
 		[tests, activeTab, searchQuery],

@@ -42,22 +42,23 @@ export function filterCatalogItems<T extends { number: number }>(
 	const numMatch = raw.match(/\d+/);
 	const targetNum = numMatch ? Number.parseInt(numMatch[0], 10) : null;
 	const stripped = raw.replace(stripPattern, "").trim();
+	const isNumericLookup = targetNum !== null && (stripped === "" || /^\d+$/.test(stripped));
+
+	if (isNumericLookup) {
+		return items.filter((item) => item.number === targetNum);
+	}
+
+	if (!stripped && targetNum === null && keywordOnlyPattern.test(raw)) {
+		return items;
+	}
 
 	const matches = items.filter((item) => {
-		const numStr = String(item.number);
-		if (targetNum !== null && (item.number === targetNum || numStr.startsWith(String(targetNum)))) {
+		if (buildRepresentations(item.number).some((r) => r === raw)) {
 			return true;
 		}
-		if (numStr.includes(raw)) return true;
-
-		if (buildRepresentations(item.number).some((r) => r.includes(raw) || raw.includes(r))) {
+		if (matchesExtra?.(item, raw, stripped)) {
 			return true;
 		}
-
-		if (stripped && (numStr === stripped || numStr.includes(stripped))) return true;
-		if (matchesExtra?.(item, raw, stripped)) return true;
-		if (!stripped && !targetNum && keywordOnlyPattern.test(raw)) return true;
-
 		return false;
 	});
 

@@ -31,5 +31,5 @@ export interface GroupRunner {
 	handlePerPage: (pp: number) => void;
 	handleFinish: () => Promise<void>;
 	handleExitReview: () => void;
-	resetAnswers: () => void;
+	resetAnswers: () => Promise<void>;
 }

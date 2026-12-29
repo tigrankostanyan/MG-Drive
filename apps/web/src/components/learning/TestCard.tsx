@@ -1,6 +1,6 @@
 import { ClipboardList, Clock, HelpCircle } from "lucide-react";
 import type { TestData } from "@/lib/api/types";
-import { PASS_THRESHOLD_PERCENT, TEST_MINUTES } from "@/lib/quiz";
+import { getTestTimeLimitMinutes, PASS_THRESHOLD_PERCENT } from "@/lib/quiz";
 import { LearningCard, type LearningCardState } from "./LearningCard";
 
 export interface TestCardProps {
@@ -43,6 +43,8 @@ export function TestCard({
 }: TestCardProps) {
 	const displayTitle =
 		test.title && test.title.trim() !== "Թեստ" ? test.title : `Թեստ № ${test.number}`;
+	const questionCount = test.questionCount && test.questionCount > 0 ? test.questionCount : 20;
+	const timeLimit = getTestTimeLimitMinutes(test);
 
 	return (
 		<LearningCard
@@ -51,17 +53,17 @@ export function TestCard({
 			title={displayTitle}
 			badgeText={`Թեստ ${test.number}`}
 			icon={<ClipboardList className="size-5 stroke-[2.2]" />}
-			description={`ՃՈ պաշտոնական քննական տոմս՝ 20 հարց, ${PASS_THRESHOLD_PERCENT}% անցողիկ շեմով։`}
+			description={`ՃՈ պաշտոնական քննական տոմս՝ ${questionCount} հարց, ${PASS_THRESHOLD_PERCENT}% անցողիկ շեմով։`}
 			metadata={[
 				{
 					icon: <HelpCircle className="size-3.5" />,
 					label: "հարց",
-					value: "20",
+					value: String(questionCount),
 				},
 				{
 					icon: <Clock className="size-3.5" />,
 					label: "րոպե",
-					value: String(TEST_MINUTES),
+					value: String(timeLimit),
 				},
 			]}
 			state={isLocked ? "locked" : state}

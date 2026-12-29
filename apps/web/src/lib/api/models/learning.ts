@@ -43,6 +43,8 @@ export type TestData = {
 	number: number;
 	slug: string;
 	type?: string;
+	questionCount?: number;
+	timeLimit?: number;
 };
 
 export type FileItem = {

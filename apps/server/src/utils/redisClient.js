@@ -34,10 +34,11 @@ const mockClient = {
   _scheduleExpiry(key, seconds) {
     if (!Number.isFinite(seconds) || seconds <= 0) return;
     this._clearTimer(key);
+    const delayMs = Math.min(seconds * 1000, 2_147_483_647);
     const timer = setTimeout(() => {
       this.store.delete(key);
       this.timers.delete(key);
-    }, seconds * 1000);
+    }, delayMs);
     if (timer.unref) timer.unref();
     this.timers.set(key, timer);
   },

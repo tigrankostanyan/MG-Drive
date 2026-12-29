@@ -14,6 +14,7 @@ interface TestResultsScreenProps {
 	correctCount: number;
 	wrongCount: number;
 	isPassed: boolean;
+	timeLimitMinutes: number;
 	formattedTimeSpent: string;
 	askSave: boolean;
 	isSaving: boolean;
@@ -33,6 +34,7 @@ export function TestResultsScreen({
 	correctCount,
 	wrongCount,
 	isPassed,
+	timeLimitMinutes,
 	formattedTimeSpent,
 	askSave,
 	isSaving,
@@ -70,6 +72,7 @@ export function TestResultsScreen({
 					correctCount={correctCount}
 					wrongCount={wrongCount}
 					isPassed={isPassed}
+					timeLimitMinutes={timeLimitMinutes}
 					formattedTimeSpent={formattedTimeSpent}
 					askSave={askSave}
 					isSaving={isSaving}

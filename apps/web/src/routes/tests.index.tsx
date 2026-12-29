@@ -112,7 +112,7 @@ function TestsPage() {
 			</div>
 
 			<div className="container relative z-10 space-y-7 sm:space-y-8">
-				<TestsPageHeader />
+				<TestsPageHeader totalTests={tests.length} />
 				{isRegisteredWithoutAccess && <AccessLockedBanner kind="tests" />}
 				<TestsMetrics metrics={metrics} />
 				<TestsFilters
@@ -146,7 +146,7 @@ function TestsPage() {
 										className="cursor-pointer"
 										onClick={() => setSearchQuery("")}
 									>
-										Մաքրել որոնմանը
+										Մաքրել որոնումը
 									</Button>
 								) : undefined
 							}

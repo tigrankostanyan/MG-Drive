@@ -85,7 +85,16 @@ export function WrongAnswersTab({ profile }: { profile: ProfileData | null }) {
 							</div>
 
 							<Button asChild variant="danger" size="default" className="mt-5 w-full">
-								<Link to="/tests/$testId" params={{ testId: String(w.testId) }}>
+								<Link
+									to="/tests/$testId"
+									params={{ testId: String(w.testId) }}
+									search={{
+										mode: "mistakes",
+										...(w.wrongQuestionIds && w.wrongQuestionIds.length > 0
+											? { wrong: w.wrongQuestionIds.join(",") }
+											: {}),
+									}}
+								>
 									<RefreshCw className="size-4" />
 									<span>Կրկնել սխալները</span>
 									<ArrowRight className="size-4 ml-1" />

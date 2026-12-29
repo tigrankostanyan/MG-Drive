@@ -10,6 +10,7 @@ interface TestResultsSummaryCardProps {
 	correctCount: number;
 	wrongCount: number;
 	isPassed: boolean;
+	timeLimitMinutes?: number;
 	formattedTimeSpent: string;
 	askSave: boolean;
 	isSaving: boolean;
@@ -25,6 +26,7 @@ export function TestResultsSummaryCard({
 	correctCount,
 	wrongCount,
 	isPassed,
+	timeLimitMinutes = TEST_MINUTES,
 	formattedTimeSpent,
 	askSave,
 	isSaving,
@@ -115,7 +117,7 @@ export function TestResultsSummaryCard({
 						{formattedTimeSpent}
 					</span>
 					<span className="text-xs text-slate-400 dark:text-slate-500 mt-1 block">
-						սահմանաչափը՝ {TEST_MINUTES} րոպե
+						սահմանաչափը՝ {timeLimitMinutes} րոպե
 					</span>
 				</div>
 			</div>

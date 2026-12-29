@@ -66,6 +66,11 @@ export function TestsTabHistoryTable({ testResults }: { testResults: ProfileResu
 							{pageItems.map((r) => (
 								<tr key={r.id} className="transition-colors hover:bg-slate-50/50">
 									<td className="px-6 py-4 font-bold text-slate-900">
+										{r.testNumber != null && (
+											<span className="mr-2 rounded-md bg-blue-50 px-2 py-0.5 text-[11px] font-black text-blue-600">
+												№ {r.testNumber}
+											</span>
+										)}
 										<Link
 											to="/tests/$testId"
 											params={{ testId: String(r.testId) }}

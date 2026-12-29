@@ -5,6 +5,7 @@ export type ProfileResult = {
 	testId: number;
 	groupId: number | null;
 	testTitle: string;
+	testNumber?: number | null;
 	groupTitle: string | null;
 	score: number;
 	correctCount: number;
@@ -12,6 +13,7 @@ export type ProfileResult = {
 	timeSpent: number | null;
 	status: "passed" | "failed" | string;
 	attempts?: number;
+	wrongQuestionIds?: number[];
 	createdAt: string;
 };
 
@@ -22,6 +24,7 @@ export type ProfileCompletedTopic = {
 	text?: string | null;
 	answeredCount: number;
 	totalQuestions: number;
+	isCompleted?: boolean;
 };
 
 export type ProfileFeedback = {
@@ -58,6 +61,7 @@ export type ProfileProgressGroup = {
 	answeredCount: number;
 	totalQuestions: number;
 	hasProgress: boolean;
+	isCompleted?: boolean;
 	updatedAt: string | null;
 };
 

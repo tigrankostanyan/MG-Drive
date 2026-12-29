@@ -1,5 +1,7 @@
+import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
+import { useConfirm } from "@/components/ui/confirm-dialog";
 import { useGroupProgress } from "@/hooks/use-group-progress";
 import { useGroupQuestions } from "@/hooks/use-group-questions";
 import { checkGroupAnswers, saveGroupProgress } from "@/lib/api/groups";
@@ -13,6 +15,8 @@ const PAGE_SIZES = [PAGE_SIZE_SMALL, PAGE_SIZE_MEDIUM, PAGE_SIZE_LARGE];
 const DEFAULT_PER_PAGE = PAGE_SIZE_SMALL;
 
 export function useGroupRunner(groupId: string, loaderData: GroupLoaderData): GroupRunner {
+	const { confirm } = useConfirm();
+	const queryClient = useQueryClient();
 	const group = loaderData.group;
 	const [answers, setAnswers] = useState<Record<number, number>>(() => {
 		const initial: Record<number, number> = {};
@@ -64,8 +68,22 @@ export function useGroupRunner(groupId: string, loaderData: GroupLoaderData): Gr
 		loadQuestions(1, false, pp);
 	};
 
+	const answered = useMemo(() => Object.keys(answers).length, [answers]);
+	const examTotal = total > 0 ? total : questions.length;
+
 	const handleFinish = useCallback(async () => {
 		if (finishingRef.current) return;
+		if (examTotal > 0 && answered < examTotal) {
+			const remaining = examTotal - answered;
+			const confirmed = await confirm({
+				title: "Ավարտե՞լ անավարտ խումբը",
+				description: `Դուք պատասխանել եք ${answered}/${examTotal} հարցի (մնացել է ${remaining} անպատասխան հարց)։ Ցանկանո՞ւմ եք ավարտել և տեսնել արդյունքը։`,
+				confirmText: "Այո, ավարտել",
+				cancelText: "Շարունակել",
+				type: "warning",
+			});
+			if (!confirmed) return;
+		}
 		finishingRef.current = true;
 		try {
 			const results = await checkGroupAnswers(groupId, answers);
@@ -89,7 +107,7 @@ export function useGroupRunner(groupId: string, loaderData: GroupLoaderData): Gr
 		} finally {
 			finishingRef.current = false;
 		}
-	}, [answers, groupId, loadAllQuestions]);
+	}, [answers, answered, confirm, examTotal, groupId, loadAllQuestions]);
 
 	const handleExitReview = () => {
 		setReviewMode(false);
@@ -98,15 +116,27 @@ export function useGroupRunner(groupId: string, loaderData: GroupLoaderData): Gr
 		loadQuestions(1, false);
 	};
 
-	const resetAnswers = () => {
+	const resetAnswers = useCallback(async () => {
+		const confirmed = await confirm({
+			title: "Զրոյացնե՞լ խմբի առաջընթացը",
+			description:
+				"Ձեր բոլոր պահպանված պատասխանները այս խմբում կջնջվեն։ Համոզվա՞ծ եք, որ ցանկանում եք սկսել նորից։",
+			confirmText: "Այո, զրոյացնել",
+			cancelText: "Չեղարկել",
+			type: "danger",
+		});
+		if (!confirmed) return;
 		setAnswers({});
 		setRevealMap({});
-		void saveGroupProgress(groupId, {}).catch(() => {
-			toast.error("Չհաջողվեց զրոյացնել առաջընթացը");
-		});
-	};
+		void saveGroupProgress(groupId, {})
+			.then(() => {
+				void queryClient.invalidateQueries({ queryKey: ["profile"] });
+			})
+			.catch(() => {
+				toast.error("Չհաջողվեց զրոյացնել առաջընթացը");
+			});
+	}, [confirm, groupId, queryClient]);
 
-	const answered = useMemo(() => Object.keys(answers).length, [answers]);
 	const totalCorrect = useMemo(
 		() =>
 			questions.filter((q) => {
@@ -115,7 +145,6 @@ export function useGroupRunner(groupId: string, loaderData: GroupLoaderData): Gr
 			}).length,
 		[questions, answers, revealMap],
 	);
-	const examTotal = total > 0 ? total : questions.length;
 	const totalPages = Math.ceil(total / perPage);
 	const nextGroup = useMemo(() => {
 		const allGroups = loaderData.allGroups ?? [];

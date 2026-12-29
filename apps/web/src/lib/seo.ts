@@ -2,9 +2,9 @@ import { env } from "@/lib/env";
 import { mediaUrl } from "@/lib/media";
 
 export const SITE_NAME = "MG Drive";
-export const SITE_TAGLINE = "վարման դպրոց Երևանում";
+export const SITE_TAGLINE = "վարման դպրոց Արթիկում";
 export const SITE_DESCRIPTION =
-	"Ժամանակակից վարման դպրոց Երևանում՝ տեսական խմբեր, քննական թեստեր և գործնական վարման դասեր։";
+	"Ժամանակակից վարման դպրոց Արթիկում՝ տեսական խմբեր, քննական թեստեր և գործնական վարման դասեր։";
 export const SITE_LOCALE = "hy_AM";
 export const SITE_LANG = "hy";
 export const DEFAULT_OG_IMAGE = mediaUrl("/images/logo/icon-512.png");

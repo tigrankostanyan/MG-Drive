@@ -32,7 +32,7 @@ export function HeroCopyBlock({ data, copyRef, titleLine1, titleLine2 }: HeroCop
 					<div className="mb-3 inline-flex max-w-full items-center gap-2 rounded-full border border-blue-200/90 bg-white/95 px-3.5 py-1 shadow-sm sm:mb-4 sm:gap-2.5 sm:px-4 sm:py-1.5 xl:mb-5">
 						<span className="size-1.5 shrink-0 rounded-full bg-primary sm:size-2" />
 						<span className="truncate text-[10px] font-extrabold uppercase tracking-[0.12em] text-primary sm:text-[11.5px] sm:tracking-[0.16em]">
-							Արտիկ Ավտոդպրոց · MG Drive
+							Արթիկ Ավտոդպրոց · MG Drive
 						</span>
 					</div>
 
@@ -48,7 +48,7 @@ export function HeroCopyBlock({ data, copyRef, titleLine1, titleLine2 }: HeroCop
 
 					<p className="mt-3 max-w-[500px] text-[13.5px] font-semibold leading-relaxed text-slate-800 drop-shadow-[0_1px_10px_rgba(255,255,255,0.75)] sm:mt-4 sm:text-[15px] xl:mt-5 xl:max-w-[520px] xl:text-lg">
 						{data?.subtitle ||
-							"Պրոֆեսիոնալ վարման դասեր Արտիկում՝ տեսական խմբեր, քննական թեստեր և գործնական պարապմունքներ ժամանակակից ուսումնական մեքենաներով։"}
+							"Պրոֆեսիոնալ վարման դասեր Արթիկում՝ տեսական խմբեր, քննական թեստեր և գործնական պարապմունքներ ժամանակակից ուսումնական մեքենաներով։"}
 					</p>
 
 					<div className="mt-4 flex flex-wrap items-center gap-2 sm:mt-6 sm:gap-3 xl:mt-7 xl:gap-3.5">
