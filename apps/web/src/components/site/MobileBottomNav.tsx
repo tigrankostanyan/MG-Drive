@@ -85,7 +85,7 @@ export function MobileBottomNav() {
 			setPending(null);
 			return;
 		}
-		const timeoutId = window.setTimeout(() => setPending(null), 900);
+		const timeoutId = window.setTimeout(() => setPending(null), 2500);
 		return () => window.clearTimeout(timeoutId);
 	}, [cleanPath, routeActiveIndex, pending]);
 
@@ -139,14 +139,14 @@ export function MobileBottomNav() {
 					{hasActive && (
 						<div
 							style={glideStyle}
-							className="h-full w-full will-change-transform transition-transform duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+							className="h-full w-full will-change-transform [backface-visibility:hidden] transition-transform duration-[320ms] ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none"
 						>
 							<svg
 								aria-hidden="true"
 								width={SVG_WIDTH}
 								height={BAR_HEIGHT}
 								viewBox={`0 0 ${SVG_WIDTH} ${BAR_HEIGHT}`}
-								className="absolute top-0 h-full max-w-none"
+								className="absolute top-0 h-full max-w-none [transform:translateZ(0)]"
 								style={{ left: `${-NOTCH_CENTER}px`, width: `${SVG_WIDTH}px` }}
 							>
 								<path
@@ -160,12 +160,58 @@ export function MobileBottomNav() {
 					)}
 				</div>
 
-				{/* Active tab floating circle backdrop */}
+				{/* 5-column nav items */}
+				<div className="relative z-10 grid h-full grid-cols-5 items-end">
+					{BOTTOM_NAV_ITEMS.map((item, idx) => {
+						const Icon = item.icon;
+						const isActive = idx === activeIndex;
+
+						return (
+							<Link
+								key={item.id}
+								to={item.to}
+								preload="intent"
+								onClick={(e) => handleItemClick(item, idx, e)}
+								aria-current={isActive ? "page" : undefined}
+								className="group relative flex h-full flex-col items-center justify-end pb-2.5 touch-manipulation outline-none focus:outline-none focus-visible:outline-none ring-0 focus:ring-0 focus-visible:ring-0 [-webkit-tap-highlight-color:transparent]"
+							>
+								<span
+									aria-hidden="true"
+									className={cn(
+										"pointer-events-none absolute inset-x-1.5 inset-y-1.5 rounded-2xl bg-slate-900/0 transition-colors duration-100",
+										!isActive && "group-active:bg-slate-900/[0.06]",
+									)}
+								/>
+								<span
+									aria-hidden="true"
+									className={cn(
+										"mb-1.5 flex items-center justify-center text-slate-600 will-change-[transform,opacity] motion-reduce:transition-none",
+										isActive
+											? "opacity-0 scale-50 -translate-y-1.5 transition-[opacity,transform] duration-[140ms] ease-in"
+											: "opacity-100 scale-100 translate-y-0 transition-[opacity,transform] duration-[220ms] delay-[60ms] ease-out group-active:scale-90 group-active:text-primary",
+									)}
+								>
+									<Icon className="size-[21px]" strokeWidth={1.85} />
+								</span>
+								<span
+									className={cn(
+										"max-w-full truncate px-0.5 text-[10px] min-[340px]:text-[11px] font-semibold leading-none tracking-[-0.01em] transition-colors duration-200",
+										isActive ? "text-slate-900" : "text-slate-500 group-active:text-slate-800",
+									)}
+								>
+									{item.label}
+								</span>
+							</Link>
+						);
+					})}
+				</div>
+
+				{/* Active tab floating circle with embedded white icons (never detaches from circle) */}
 				<div
 					aria-hidden="true"
 					style={glideStyle}
 					className={cn(
-						"pointer-events-none absolute inset-x-0 top-0 z-10 will-change-transform transition-[transform,opacity] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+						"pointer-events-none absolute inset-x-0 top-0 z-20 will-change-transform [backface-visibility:hidden] transition-[transform,opacity] duration-[320ms] ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none",
 						hasActive ? "opacity-100" : "opacity-0",
 					)}
 				>
@@ -176,45 +222,26 @@ export function MobileBottomNav() {
 							left: `${-CIRCLE_SIZE / 2}px`,
 							top: `${-CIRCLE_SIZE / 2 - 2}px`,
 						}}
-						className="relative rounded-full bg-gradient-to-br from-blue-500 via-primary to-blue-700 shadow-[0_8px_20px_rgba(37,99,235,0.34),0_2px_6px_rgba(37,99,235,0.2)]"
-					/>
-				</div>
-
-				{/* 5-column nav items */}
-				<div className="relative z-20 grid h-full grid-cols-5 items-end">
-					{BOTTOM_NAV_ITEMS.map((item, idx) => {
-						const Icon = item.icon;
-						const isActive = idx === activeIndex;
-
-						return (
-							<Link
-								key={item.id}
-								to={item.to}
-								onClick={(e) => handleItemClick(item, idx, e)}
-								aria-current={isActive ? "page" : undefined}
-								className="relative flex h-full flex-col items-center justify-end pb-2.5 outline-none focus:outline-none focus-visible:outline-none ring-0 focus:ring-0 focus-visible:ring-0 [-webkit-tap-highlight-color:transparent]"
-							>
+						className="relative flex items-center justify-center rounded-full bg-gradient-to-br from-blue-500 via-primary to-blue-700 text-white shadow-[0_8px_20px_rgba(37,99,235,0.34),0_2px_6px_rgba(37,99,235,0.2)]"
+					>
+						{BOTTOM_NAV_ITEMS.map((item, idx) => {
+							const Icon = item.icon;
+							const isActive = idx === activeIndex;
+							return (
 								<span
+									key={item.id}
 									className={cn(
-										"mb-1.5 flex items-center justify-center will-change-transform transition-[transform,color] duration-400 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+										"absolute inset-0 flex items-center justify-center will-change-[transform,opacity] motion-reduce:transition-none",
 										isActive
-											? "-translate-y-[28.5px] scale-105 text-white"
-											: "translate-y-0 scale-100 text-slate-600",
+											? "opacity-100 scale-100 transition-[opacity,transform] duration-[200ms] delay-[30ms] ease-out"
+											: "opacity-0 scale-75 transition-[opacity,transform] duration-[120ms] ease-in",
 									)}
 								>
-									<Icon className="size-[21px]" strokeWidth={isActive ? 2.2 : 1.85} />
+									<Icon className="size-[21px]" strokeWidth={2.15} />
 								</span>
-								<span
-									className={cn(
-										"max-w-full truncate px-0.5 text-[10px] min-[340px]:text-[11px] leading-none tracking-[-0.01em] transition-colors duration-300",
-										isActive ? "font-bold text-slate-900" : "font-medium text-slate-500",
-									)}
-								>
-									{item.label}
-								</span>
-							</Link>
-						);
-					})}
+							);
+						})}
+					</div>
 				</div>
 			</div>
 		</nav>
