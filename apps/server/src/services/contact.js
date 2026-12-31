@@ -144,7 +144,7 @@ async function subscribe(email) {
     "sendEmail",
     {
       user: { email: normalized, name: "Բաժանորդ" },
-      url: process.env.FRONTEND_URL || "https://mgdrive.am",
+      url: process.env.FRONTEND_URL || "https://mg-drive.com",
       data: {},
       template: "subscribe",
       subject: "Բարի գալուստ MG Drive ընտանիք",
