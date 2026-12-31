@@ -39,9 +39,6 @@ const LazyAuthModalWithGoogle = lazy(async () => {
 		},
 	};
 });
-const LazyChatWidget = lazy(() =>
-	import("@/components/site/ChatWidget").then((m) => ({ default: m.ChatWidget })),
-);
 
 /** Mounts Google OAuth + AuthModal on demand when the user opens sign-in. */
 function DeferredAuthModal() {
@@ -60,20 +57,6 @@ function DeferredAuthModal() {
 			<LazyAuthModalWithGoogle />
 		</Suspense>
 	);
-}
-
-/** Mounts children when browser is idle. */
-function AfterIdle({ children }: { children: React.ReactNode }) {
-	const [ready, setReady] = useState(false);
-	useEffect(() => {
-		if (typeof window.requestIdleCallback === "function") {
-			const id = window.requestIdleCallback(() => setReady(true), { timeout: 4000 });
-			return () => window.cancelIdleCallback(id);
-		}
-		const id = window.setTimeout(() => setReady(true), 2500);
-		return () => window.clearTimeout(id);
-	}, []);
-	return ready ? children : null;
 }
 
 function AuthModalTriggerListener() {
@@ -222,13 +205,6 @@ export function RootLayout({
 							)}
 							{!isTestRunnerRoute && <MobileBottomNav />}
 							{!isTestRunnerRoute && <ScrollToTopButton onScrollTop={handleScrollToTop} />}
-							{!isTestRunnerRoute && (
-								<AfterIdle>
-									<Suspense fallback={null}>
-										<LazyChatWidget />
-									</Suspense>
-								</AfterIdle>
-							)}
 						</div>
 					)}
 				</AuthModalProvider>
